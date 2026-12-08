@@ -2135,11 +2135,11 @@ it.appendChild(l);it.appendChild(v);m.insertBefore(it,m.firstChild);}catch(e){}}
 <script id="arx-season-label">/* Shows the January 2027 hybrid cohort as "Spring 2027" (the admin hub's Class Manager writes "Winter 2027"). */
 (function(){function run(){document.querySelectorAll('.sh-eyebrow').forEach(function(el){if(/^\s*Winter 2027\s*$/i.test(el.textContent))el.textContent='Spring 2027';});}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();})();</script>
-<script id="arx-free-reg">/* Free registration promo: shows $0 registration fee (and $0 Pharmacy Tech enrollment) through Monday, Dec 7, 2026 (11:59 pm Eastern), then the page goes back to the regular fee by itself. Display only: Class Manager data is not changed. */
-(function(){var END=new Date('2026-12-08T04:59:59Z');if(new Date()>END)return;
+<script id="arx-free-reg">/* Free registration promo: shows $0 registration fee (and $0 Pharmacy Tech enrollment) through Friday, Dec 11, 2026 (11:59 pm Eastern), then the page goes back to the regular fee by itself. Display only: Class Manager data is not changed. */
+(function(){var END=new Date('2026-12-12T04:59:59Z');if(new Date()>END)return;
 function run(){var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,null),n,re=/\$49 registration fee/gi;
 var re2=/\$99 enrollment\b/gi;
-while((n=w.nextNode())){var v=n.nodeValue;if(re.test(v)){re.lastIndex=0;v=v.replace(re,function(){return '$0 registration fee (free until Dec 7)';});}if(re2.test(v)){re2.lastIndex=0;v=v.replace(re2,function(){return '$0 enrollment (free until Dec 7)';});}if(v!==n.nodeValue)n.nodeValue=v;}}
+while((n=w.nextNode())){var v=n.nodeValue;if(re.test(v)){re.lastIndex=0;v=v.replace(re,function(){return '$0 registration fee (free until Dec 11)';});}if(re2.test(v)){re2.lastIndex=0;v=v.replace(re2,function(){return '$0 enrollment (free until Dec 11)';});}if(v!==n.nodeValue)n.nodeValue=v;}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();})();</script>
 <script id="arx-frame-fit">/* Phones: when shown inside alliedrxtraining.com, tells the website frame the page's full height so the page scrolls as one (no scroll box inside a scroll box). Wider screens keep the old frame. */
 (function(){if(window.self===window.top)return;var de=document.documentElement,lastY=0,sent=0;
