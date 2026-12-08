@@ -886,6 +886,29 @@ body .sm-location{background:linear-gradient(135deg,rgba(88,91,252,.08),rgba(192
 body .sm-location::before{content:'';position:absolute;left:.8rem;top:50%;width:18px;height:18px;margin-top:-9px;background:linear-gradient(135deg,#585bfc,#c084fc);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z'/%3E%3Ccircle cx='12' cy='10' r='3'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z'/%3E%3Ccircle cx='12' cy='10' r='3'/%3E%3C/svg%3E") center/contain no-repeat}
 body .sm-location .sm-label{color:#585bfc}
 body .sm-location .sm-val{font-weight:700}
+/* ══ BIGGER GRADIENT FILTER TABS (same size and gradient as the "Pathway" heading) ══ */
+body .tab-btn{font-size:.9rem;font-weight:800;letter-spacing:.04em;padding:.8rem 1.25rem;border-bottom-width:3px;background:linear-gradient(135deg,#7c6cdb,#c084fc,#60a5fa);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;opacity:.62}
+body.look-dark .tab-btn{background:linear-gradient(135deg,#a78bfa,#f0abfc,#60a5fa);-webkit-background-clip:text;background-clip:text}
+body .tab-btn:hover{opacity:.85}
+body .tab-btn.active{opacity:1;border-bottom-color:#c084fc}
+body .tab-btn .tab-count{font-size:.68rem;-webkit-text-fill-color:#64748b}
+body.look-dark .tab-btn .tab-count{-webkit-text-fill-color:rgba(255,255,255,.75)}
+body.look-dark .tab-btn.active .tab-count{-webkit-text-fill-color:#fff}
+@media(max-width:768px){body .tab-btn{font-size:.85rem;padding:.7rem .95rem}}
+@media(max-width:400px){body .tab-btn{font-size:.8rem;padding:.65rem .8rem}}
+/* ══ PHONES: smaller hero buttons ══ */
+@media(max-width:768px){
+  body .hero-btns{flex-direction:row;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+  body .hero-btn-primary,body .hero-btn-secondary{flex:1 1 calc(50% - 5px);width:auto;padding:11px 14px;font-size:14px;justify-content:center}
+  body .hero-btn-military{flex:1 1 100%;width:auto;padding:11px 14px;font-size:14px;justify-content:center}
+}
+/* ══ PHONES: inside the website frame the page grows to full height, so the whole page scrolls as one ══ */
+html.arx-framed body{min-height:0}
+html.arx-framed .page{min-height:0}
+html.arx-framed .sidebar{position:relative;top:auto;height:auto;overflow:visible}
+html.arx-framed .modal-overlay{position:absolute;inset:0;padding:0}
+html.arx-framed .modal-overlay.open{display:block}
+html.arx-framed .modal{position:absolute;left:0;right:0;margin:0 auto;top:var(--arx-modal-top,24px);width:calc(100% - 24px);max-width:600px;max-height:none;border-radius:14px}
 </style>
 </head>
 <body class="look-dark look-cards">
@@ -2118,5 +2141,20 @@ function run(){var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEX
 var re2=/\$99 enrollment\b/gi;
 while((n=w.nextNode())){var v=n.nodeValue;if(re.test(v)){re.lastIndex=0;v=v.replace(re,function(){return '$0 registration fee (free until Dec 7)';});}if(re2.test(v)){re2.lastIndex=0;v=v.replace(re2,function(){return '$0 enrollment (free until Dec 7)';});}if(v!==n.nodeValue)n.nodeValue=v;}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();})();</script>
+<script id="arx-frame-fit">/* Phones: when shown inside alliedrxtraining.com, tells the website frame the page's full height so the page scrolls as one (no scroll box inside a scroll box). Wider screens keep the old frame. */
+(function(){if(window.self===window.top)return;var de=document.documentElement,lastY=0,sent=0;
+function small(){return window.innerWidth<=768;}
+function post(){var v=small()?Math.ceil(document.body.scrollHeight):1200;if(Math.abs(v-sent)<2)return;sent=v;try{parent.postMessage({scheduleHeight:v},'*');}catch(e){}}
+function mode(){de.classList.toggle('arx-framed',small());post();}
+document.addEventListener('pointerdown',function(e){lastY=e.pageY;},true);
+document.addEventListener('click',function(e){if(e.pageY)lastY=e.pageY;},true);
+document.addEventListener('click',function(e){if(e.defaultPrevented||!small())return;var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;var id=a.getAttribute('href');if(id.length<2)return;var t=document.querySelector(id);if(!t)return;e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'});});
+function place(ov){if(!small())return;var m=ov.querySelector('.modal');if(!m)return;var top=Math.max(12,lastY-160);var max=Math.max(12,document.body.scrollHeight-m.offsetHeight-12);ov.style.setProperty('--arx-modal-top',Math.min(top,max)+'px');setTimeout(function(){try{m.scrollIntoView({behavior:'smooth',block:'nearest'});}catch(e){}},60);}
+document.querySelectorAll('.modal-overlay').forEach(function(ov){new MutationObserver(function(){if(ov.classList.contains('open'))place(ov);}).observe(ov,{attributes:true,attributeFilter:['class']});});
+if('ResizeObserver' in window)new ResizeObserver(post).observe(document.body);
+window.addEventListener('resize',mode);window.addEventListener('load',post);
+var n=0,iv=setInterval(function(){post();if(++n>20)clearInterval(iv);},500);
+mode();})();</script>
+
 </body>
 </html>
