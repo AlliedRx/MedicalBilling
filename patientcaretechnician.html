@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html><head><script id="arx-react-guard">/* AlliedRx: keep the page from going blank. Lucide used to swap React's <i> icon tags for <svg> tags, so React later crashed ("removeChild ... not a child") and the whole page went white. Icons are now drawn inside the <i> tag instead, and React's DOM calls tolerate nodes other scripts moved. Look unchanged. */
+<html><head><script id="arx-free-reg-flag">/* Free registration through Thu, Dec 31, 2026 (Eastern). On Jan 1, 2027 the page goes back to the regular fee by itself. */window.ARX_FREE=Date.now()<Date.parse("2027-01-01T00:00:00-05:00");</script><script id="arx-react-guard">/* AlliedRx: keep the page from going blank. Lucide used to swap React's <i> icon tags for <svg> tags, so React later crashed ("removeChild ... not a child") and the whole page went white. Icons are now drawn inside the <i> tag instead, and React's DOM calls tolerate nodes other scripts moved. Look unchanged. */
 (function(){
   try{
     var NP=Node.prototype,rc=NP.removeChild,ib=NP.insertBefore;
@@ -2144,7 +2144,7 @@ class Component extends DCLogic {
 })();</script>
 <script id="arx-calc">/* AlliedRx program-specific payment calculator (mirrors tuition page calculator). Edit PRICES here. */
 (function(){
-var P={name:"Patient Care Technician",tuition:825,fee:49,down:99};
+var P={name:"Patient Care Technician",tuition:825,fee:(window.ARX_FREE?0:49),down:99};
 var REG="https://register.alliedrxtraining.com/register?program=pct";
 var PLANS=[
  {k:"weekly",n:"Weekly",c:10,u:"/week",d:"10 weekly payments"},
@@ -2173,7 +2173,7 @@ function build(host){
  '<div class="arxc-big"><span class="arxc-amt" id="arxc-amt"></span><span class="arxc-unit" id="arxc-unit"></span></div>'+
  '<div style="font-size:14px;color:#5c6378" id="arxc-sched"></div>'+
  '<div class="arxc-rows"><div class="arxc-row"><span>Due today to start</span><b id="arxc-today"></b></div>'+
- '<div class="arxc-row"><span>Registration fee</span><span>'+$(P.fee)+'</span></div>'+
+ '<div class="arxc-row"><span>Registration fee</span><span>'+(P.fee?$(P.fee):"$0 (free through Dec 31)")+'</span></div>'+
  '<div class="arxc-row" id="arxc-downrow"><span>Down payment</span><span>'+$(P.down)+'</span></div>'+
  '<div class="arxc-row"><span>Tuition</span><span>'+$(P.tuition)+'</span></div>'+
  '<div class="arxc-row tot"><span>Total program cost</span><span>'+$(P.tuition+P.fee)+'</span></div></div>'+
@@ -2184,7 +2184,7 @@ function build(host){
   if(k==="full"){amt=P.tuition+P.fee;today=amt;}else{amt=Math.ceil(bal/(p.c||1));today=P.fee+P.down;}
   document.getElementById("arxc-amt").textContent=$(k==="full"?amt:amt);
   document.getElementById("arxc-unit").textContent=k==="full"?"today, all in":p.u;
-  document.getElementById("arxc-sched").textContent=k==="full"?"Registration fee + full tuition in one payment.":"After "+$(today)+" today ("+$(P.fee)+" registration + "+$(P.down)+" down) — "+p.d+".";
+  document.getElementById("arxc-sched").textContent=k==="full"?(P.fee?"Registration fee + full tuition in one payment.":"Full tuition in one payment. Registration is free through Dec 31."):"After "+$(today)+" today ("+(P.fee?$(P.fee)+" registration + ":"free registration + ")+$(P.down)+" down) — "+p.d+".";
   document.getElementById("arxc-today").textContent=$(today);
   document.getElementById("arxc-downrow").style.display=k==="full"?"none":"flex";
   [].forEach.call(el.querySelectorAll(".arxc-tab"),function(b){b.classList.toggle("on",b.getAttribute("data-k")===k)});}
@@ -2195,4 +2195,8 @@ function tryIt(){var s=document.getElementById("enroll");if(!s)return false;var 
 var n=0,iv=setInterval(function(){if(tryIt()||++n>80)clearInterval(iv);},150);
 try{var q=null;new MutationObserver(function(){if(q||document.getElementById("arxc-card"))return;q=setTimeout(function(){q=null;tryIt();},200);}).observe(document.documentElement,{childList:true,subtree:true});}catch(e){}
 })();</script>
-</body></html>
+<script id="arx-free-reg-text">/* Shows the free-registration wording through Dec 31, 2026. Display only; after that the original text shows again by itself. */
+(function(){if(!window.ARX_FREE)return;var P=[["$49 Registration Fee \u00a0\u00b7\u00a0 Excludes Pharmacy Tech","Free Registration Through Dec 31"],["Register & Pay Enrollment Fee", "Register (Free Through Dec 31)"], ["Pay the $49 registration fee to get started right away.", "Registration is free through Dec 31, so you can get started right away."], ["Pay the $49 registration fee, which covers your background check and drug test processing.", "Registration is free through Dec 31."], ["reserve your seat with a $49 registration fee.", "reserve your seat. Registration is free through Dec 31."], ["Enrollment starts with a $49 registration fee, with payment plans", "Registration is free through Dec 31 (then $49), with payment plans"], ["plus a $49 registration fee.", "and registration is free through Dec 31 (then $49)."], ["Registration is just $49, which covers your background check and drug test processing.", "Registration is free through Dec 31 (then $49, which covers your background check and drug test processing)."], ["For most programs, the registration fee is $49 ($99 for Pharmacy Technician).", "Registration is free for every program through Dec 31. After that, the registration fee is $49 for most programs ($99 for Pharmacy Technician)."], ["$49 registration fee · $99 for Pharmacy Tech", "Free registration through Dec 31 (then $49, or $99 for Pharmacy Tech)"], ["tuition + $49 registration fee", "tuition, with free registration through Dec 31"], ["tuition + $99 registration fee", "tuition, with free registration through Dec 31"], ["$874 today", "$825 today"], ["$1,074 today", "$975 today"], ["PharmTech · $99 registration fee", "PharmTech · free registration through Dec 31"], ["$49 Registration Fee", "Free Registration Through Dec 31"], ["$49 registration fee", "free registration (through Dec 31)"], ["$49 fee", "Free reg."], ["$99 fee", "Free reg."]];
+function fix(root){var w=document.createTreeWalker(root||document.body,NodeFilter.SHOW_TEXT,null),n;while((n=w.nextNode())){var pn=n.parentNode&&n.parentNode.nodeName;if(pn==="SCRIPT"||pn==="STYLE"||pn==="TEXTAREA")continue;var v=n.nodeValue,o=v;if(v.indexOf("$")<0&&v.indexOf("Enrollment Fee")<0)continue;for(var i=0;i<P.length;i++){if(v.indexOf(P[i][0])>-1)v=v.split(P[i][0]).join(P[i][1]);}v=v.replace(/^(\s*)free registration \(through Dec 31\)(\s*)$/,"$1Free registration through Dec 31$2");if(v!==o)n.nodeValue=v;}}
+function go(){fix();try{new MutationObserver(function(){fix();}).observe(document.body,{childList:true,subtree:true,characterData:true});}catch(e){}}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();})();</script></body></html>
