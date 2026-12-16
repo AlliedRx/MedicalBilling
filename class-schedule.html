@@ -2172,8 +2172,8 @@ Object.assign(schedules, {
 /* ARX:COUNTDOWN_COHORTS:END */
 </script>
 <script id="arx-reg-links">/* Program-specific register links (row buttons, row click, schedule modal). Cohort keys are used as program ids. */
-(function(){var B='https://register.alliedrxtraining.com/register';var M={ccma_online:'distance-learning-ccma-program-2026-2027',phlebotomy_online:'distance-learning-phlebotomy-technician-program-2026-2027',pharmacy_online:'pharmacy_tech',ekg_online:'distance-learning-ekg-program-2026-2027',billing_online:'distance-learning-billing-and-coding-program-2024',admin_online:'maa',dental_online:'rda',pct_online:'pct'};
-function url(k){var id=M[k]||(/-program$/.test(k)?k:'');return id?B+'?program='+encodeURIComponent(id):B;}
+(function(){var B='https://register.alliedrxtraining.com/register';var M={ccma_online:'distance-learning-ccma-program-2026-2027',phlebotomy_online:'distance-learning-phlebotomy-technician-program-2026-2027',pharmacy_online:'pharmacy_tech',ekg_online:'distance-learning-ekg-program-2026-2027',billing_online:'distance-learning-billing-and-coding-2026-2027',admin_online:'maa',dental_online:'rda',pct_online:'pct'};
+function url(k){var id=M[k]||(/-/.test(k)?k:'');return id?B+'?program='+encodeURIComponent(id):B;}
 function rowKey(r){var b=r.querySelector('[onclick*="openSchedule"]');var m=b&&b.getAttribute('onclick').match(/openSchedule\('([^']+)'\)/);return m?m[1]:'';}
 function apply(){document.querySelectorAll('.ci').forEach(function(r){var k=rowKey(r);if(!k)return;r.querySelectorAll('a.btn-register').forEach(function(a){a.href=url(k);});});}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply);else apply();
@@ -2191,11 +2191,11 @@ it.appendChild(l);it.appendChild(v);m.insertBefore(it,m.firstChild);}catch(e){}}
 <script id="arx-season-label">/* Shows the January 2027 hybrid cohort as "Spring 2027" (the admin hub's Class Manager writes "Winter 2027"). */
 (function(){function run(){document.querySelectorAll('.sh-eyebrow').forEach(function(el){if(/^\s*Winter 2027\s*$/i.test(el.textContent))el.textContent='Spring 2027';});}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();})();</script>
-<script id="arx-free-reg">/* Free registration promo: shows $0 registration fee (and $0 Pharmacy Tech enrollment) through Friday, Dec 11, 2026 (11:59 pm Eastern), then the page goes back to the regular fee by itself. Display only: Class Manager data is not changed. */
-(function(){var END=new Date('2026-12-12T04:59:59Z');if(new Date()>END)return;
+<script id="arx-free-reg">/* Free registration promo: shows $0 registration fee (and $0 Pharmacy Tech enrollment) through Thursday, Dec 31, 2026 (11:59 pm Eastern), then the page goes back to the regular fee by itself. Display only: Class Manager data is not changed. */
+(function(){var END=new Date('2027-01-01T04:59:59Z');if(new Date()>END)return;
 function run(){var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,null),n,re=/\$49 registration fee/gi;
 var re2=/\$99 enrollment\b/gi;
-while((n=w.nextNode())){var v=n.nodeValue;if(re.test(v)){re.lastIndex=0;v=v.replace(re,function(){return '$0 registration fee (free until Dec 11)';});}if(re2.test(v)){re2.lastIndex=0;v=v.replace(re2,function(){return '$0 enrollment (free until Dec 11)';});}if(v!==n.nodeValue)n.nodeValue=v;}}
+while((n=w.nextNode())){var v=n.nodeValue;if(re.test(v)){re.lastIndex=0;v=v.replace(re,function(){return '$0 registration fee (free until Dec 31)';});}if(re2.test(v)){re2.lastIndex=0;v=v.replace(re2,function(){return '$0 enrollment (free until Dec 31)';});}if(v!==n.nodeValue)n.nodeValue=v;}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();})();</script>
 <script id="arx-counts">/* Keeps the All Courses and Online tab counts in step with the cards on the page (the admin hub rewrites the tab block when it publishes a class). */
 (function(){function run(){var all=document.querySelectorAll('.ci').length,on=document.querySelectorAll('.ci[data-pathway="online"]').length;document.querySelectorAll('.tab-btn').forEach(function(b){var c=b.querySelector('.tab-count');if(!c)return;var o=b.getAttribute('onclick')||'';if(o.indexOf("'all'")>-1)c.textContent=all;else if(o.indexOf("'online'")>-1)c.textContent=on;});}
