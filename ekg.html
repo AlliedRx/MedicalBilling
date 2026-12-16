@@ -1,5 +1,43 @@
 <!DOCTYPE html>
-<html><head><style id="wf-nav-offset">
+<html><head><script id="arx-react-guard">/* AlliedRx: keep the page from going blank. Lucide used to swap React's <i> icon tags for <svg> tags, so React later crashed ("removeChild ... not a child") and the whole page went white. Icons are now drawn inside the <i> tag instead, and React's DOM calls tolerate nodes other scripts moved. Look unchanged. */
+(function(){
+  try{
+    var NP=Node.prototype,rc=NP.removeChild,ib=NP.insertBefore;
+    NP.removeChild=function(c){if(c&&c.parentNode!==this){return c;}return rc.apply(this,arguments);};
+    NP.insertBefore=function(n,r){if(r&&r.parentNode!==this){return ib.call(this,n,null);}return ib.apply(this,arguments);};
+  }catch(e){}
+  var st=document.createElement("style");st.textContent="i[data-arx-icon]{display:contents!important}";(document.head||document.documentElement).appendChild(st);
+  function pascal(n){return String(n).replace(/(^|[-_\s]+)(\w)/g,function(_,a,b){return b.toUpperCase();});}
+  function safeCreate(o){
+    var L=real; if(!L||!L.createElement)return;
+    var icons=(o&&o.icons)||L.icons||{};
+    var list=document.querySelectorAll("i[data-lucide]");
+    for(var k=0;k<list.length;k++){
+      var el=list[k];var name=el.getAttribute("data-lucide");if(!name)continue;
+      if(el.getAttribute("data-arx-icon")===name&&el.firstElementChild)continue;
+      var node=icons[pascal(name)];if(!node)continue;
+      var a={"aria-hidden":"true","class":("lucide lucide-"+name+" "+(el.getAttribute("class")||"")).trim()};
+      var s=el.getAttribute("style");if(s)a.style=s;
+      var svg;try{svg=L.createElement(node,a);}catch(e){continue;}
+      while(el.firstChild)el.removeChild(el.firstChild);
+      el.appendChild(svg);el.setAttribute("data-arx-icon",name);
+    }
+  }
+  var real,orig;
+  function hook(obj){
+    if(!obj||typeof obj!=="object"||obj.__arxHooked)return;
+    try{
+      var cur=obj.createIcons;
+      Object.defineProperty(obj,"__arxHooked",{value:true});
+      Object.defineProperty(obj,"createIcons",{configurable:true,enumerable:true,get:function(){return orig?safeCreate:undefined;},set:function(f){orig=f;}});
+      if(cur)orig=cur;
+    }catch(e){}
+  }
+  try{
+    Object.defineProperty(window,"lucide",{configurable:true,enumerable:true,get:function(){return real;},set:function(v){real=v;hook(v);}});
+  }catch(e){}
+})();
+</script><style id="wf-nav-offset">
   :root { --wf-nav-offset: 80px; } /* <-- set this to your Webflow desktop nav height */
   @media (min-width: 992px) {
     body { padding-top: var(--wf-nav-offset) !important; }
