@@ -242,7 +242,13 @@
     }
     @media(max-width:600px){
       .v1-hero-inner{padding:48px 20px !important;}
-      .v1-hero-h1{font-size:40px !important;}
+      .v1-hero-h1{font-size:clamp(28px,9.2vw,40px) !important;}
+      .v1-h1-br{display:none !important;}
+      /* Phones: show the video as a clear band at the top, with the words below it (Dec 2026) */
+      .v1-hero{background:#08081c !important;align-items:flex-start !important;}
+      .v1-hero-vid{height:360px !important;}
+      .v1-hero-shade{bottom:auto !important;height:362px !important;background:linear-gradient(180deg,rgba(8,8,28,0.25) 0%,rgba(8,8,28,0) 35%,rgba(8,8,28,0.55) 75%,#08081c 100%) !important;}
+      .v1-hero-inner{padding-top:270px !important;}
       .v1-ctas{flex-direction:column !important;align-items:stretch !important;}
       .v1-ctas a{width:100% !important;text-align:center !important;justify-content:center !important;}
       .v1-hiw-grid{grid-template-columns:1fr !important;}
@@ -258,18 +264,18 @@
 <div style="width:100%;overflow-x:hidden;">
 
   <!-- VIDEO HERO -->
-  <section style="position:relative;overflow:hidden;min-height:660px;display:flex;align-items:center;">
-    <video id="v1-hero-video" autoplay="" muted="" playsinline="" style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;z-index:0;">
+  <section class="v1-hero" style="position:relative;overflow:hidden;min-height:660px;display:flex;align-items:center;">
+    <video id="v1-hero-video" class="v1-hero-vid" autoplay="" muted="" playsinline="" style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;z-index:0;">
       <source src="https://public-assets.content-platform.envatousercontent.com/49a13d21-a38b-441d-92d6-776a73b55231/2a03b73a-ce15-4418-8961-ebf6fdc3bd0f/49a13d21-a38b-441d-92d6-776a73b55231/preview_540p_crf22_higher_quality.mp4" type="video/mp4">
     </video>
-    <div style="position:absolute;inset:0;z-index:1;background:linear-gradient(105deg,rgba(8,8,28,0.9) 0%,rgba(8,8,28,0.82) 24%,rgba(10,10,34,0.5) 46%,rgba(10,10,34,0) 72%);"></div>
+    <div class="v1-hero-shade" style="position:absolute;inset:0;z-index:1;background:linear-gradient(105deg,rgba(8,8,28,0.9) 0%,rgba(8,8,28,0.82) 24%,rgba(10,10,34,0.5) 46%,rgba(10,10,34,0) 72%);"></div>
     <div class="v1-hero-inner" style="position:relative;z-index:2;display:grid;grid-template-columns:1fr 360px;gap:56px;align-items:center;width:100%;max-width:1260px;margin:0 auto;padding:84px 60px;">
       <div>
         <div style="display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.22);backdrop-filter:blur(8px);padding:7px 16px;border-radius:100px;margin-bottom:26px;">
           <span style="width:7px;height:7px;border-radius:50%;background:#a3e635;display:inline-block;"></span>
           <span style="font-size:12px;font-weight:700;color:#fff;letter-spacing:.12em;text-transform:uppercase;">Now Enrolling · Spring 2027</span>
         </div>
-        <h1 class="v1-hero-h1" style="font-size:clamp(40px,5.6vw,72px);font-weight:900;color:#fff;line-height:1.0;letter-spacing:-.035em;margin-bottom:24px;">Get board<br>certified.<br><span style="background:linear-gradient(135deg,#a78bfa,#f0abfc,#60a5fa);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Get hired.</span></h1>
+        <h1 class="v1-hero-h1" style="font-size:clamp(40px,5.6vw,72px);font-weight:900;color:#fff;line-height:1.0;letter-spacing:-.035em;margin-bottom:24px;">Get board <br class="v1-h1-br">certified.<br><span style="background:linear-gradient(135deg,#a78bfa,#f0abfc,#60a5fa);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Get hired.</span></h1>
         <p style="font-size:18px;color:rgba(255,255,255,0.82);line-height:1.6;max-width:480px;font-weight:500;margin-bottom:36px;">Eight accredited healthcare programs —<br><strong style="font-weight:800;color:#fff;background:linear-gradient(135deg,#a78bfa,#f0abfc,#60a5fa);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">100% Online Programs</strong> plus <strong style="font-weight:800;color:#fff;background:linear-gradient(135deg,#a78bfa,#f0abfc,#60a5fa);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Hybrid in Select Locations</strong>. Trained for the boards, recognized by employers nationwide.</p>
         <div class="v1-ctas" style="display:flex;gap:13px;flex-wrap:wrap;margin-bottom:30px;">
           <a href="https://register.alliedrxtraining.com/register" style="text-decoration:none;flex-basis:100%;margin-bottom:4px;">
@@ -281,10 +287,10 @@
               <div style="flex:1;min-width:0;">
                 <div style="display:inline-flex;align-items:center;gap:7px;margin-bottom:5px;">
                   <span style="width:7px;height:7px;border-radius:50%;background:#f0abfc;display:inline-block;box-shadow:0 0 10px 2px rgba(240,171,252,0.8);"></span>
-                  <span style="font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#f0abfc;">Limited-Time Offer</span>
+                  <span style="font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#f0abfc;">End-of-Year Special</span>
                 </div>
-                <div style="font-size:16px;font-weight:800;color:#fff;line-height:1.3;">End-of-Year Special: Free Registration Ends Thursday, Dec 31</div>
-                <div style="font-size:12.5px;font-weight:600;color:rgba(255,255,255,0.8);margin-top:2px;">$99 min. tuition deposit to start on a payment plan →</div>
+                <div style="font-size:16px;font-weight:800;color:#fff;line-height:1.3;">Free registration through Dec&nbsp;31</div>
+                <div style="font-size:12.5px;font-weight:600;color:rgba(255,255,255,0.8);margin-top:2px;">Start a payment plan with as little as $99&nbsp;down&nbsp;→</div>
               </div>
             </div>
           </a>
