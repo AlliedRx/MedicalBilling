@@ -250,6 +250,8 @@
       .v1-sec{padding:56px 20px !important;}
       .v1-medsim{padding:64px 22px 0 !important;}
     }
+    /* On wide screens the site menu bar is see-through and sits over the hero (Dec 2026) */
+    @media(min-width:1081px){.v1-hero-inner{padding-top:154px !important;}}
   </style>
 </helmet>
 
@@ -712,5 +714,6 @@ class Component extends DCLogic {
 </script>
 
 
-<script id="arx-fix">(function(){function fv(){document.querySelectorAll("video").forEach(function(v){v.muted=true;v.setAttribute("muted","");v.playsInline=true;v.setAttribute("playsinline","");v.setAttribute("autoplay","");v.loop=true;var p=v.play();if(p&&p.catch)p.catch(function(){});});}function fc(){if(!matchMedia("(max-width:768px)").matches)return;var t=document.getElementById("v1-medsim-track");if(!t)return;var pr=document.getElementById("v1-medsim-prev"),nx=document.getElementById("v1-medsim-next");function s(d){t.scrollBy({left:d*t.clientWidth,behavior:"smooth"});}if(pr)pr.addEventListener("click",function(){s(-1);});if(nx)nx.addEventListener("click",function(){s(1);});}function run(){fv();fc();}if(document.readyState!=="loading")run();else document.addEventListener("DOMContentLoaded",run);setTimeout(fv,800);})();</script></body></html>
+<script id="arx-fix">(function(){function fv(){document.querySelectorAll("video").forEach(function(v){v.muted=true;v.setAttribute("muted","");v.playsInline=true;v.setAttribute("playsinline","");v.setAttribute("autoplay","");v.loop=true;var p=v.play();if(p&&p.catch)p.catch(function(){});});}function fc(){if(!matchMedia("(max-width:768px)").matches)return;var t=document.getElementById("v1-medsim-track");if(!t)return;var pr=document.getElementById("v1-medsim-prev"),nx=document.getElementById("v1-medsim-next");function s(d){t.scrollBy({left:d*t.clientWidth,behavior:"smooth"});}if(pr)pr.addEventListener("click",function(){s(-1);});if(nx)nx.addEventListener("click",function(){s(1);});}function run(){fv();fc();}if(document.readyState!=="loading")run();else document.addEventListener("DOMContentLoaded",run);setTimeout(fv,800);})();</script><script>/* Tell the site menu bar when this page is scrolled, so it can turn solid */(function(){if(window.parent===window)return;var l=null;function f(){var v=(window.scrollY||document.documentElement.scrollTop)>10;if(v!==l){l=v;try{parent.postMessage({arxScrolled:v},"*")}catch(e){}}}addEventListener("scroll",f,{passive:true});f();})();</script>
+</body></html>
 <script>document.addEventListener('click',function(e){var a=e.target.closest?e.target.closest('a[href*="alliedrxtraining.com"]'):null;if(a){a.target='_top';}},true);</script>

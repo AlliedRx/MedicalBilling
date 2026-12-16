@@ -22,7 +22,9 @@
 <style>
 /* Space for the site's menu bar (Webflow) on desktop, same as before */
 :root{--wf-nav-offset:80px}
-@media (min-width:992px){body{padding-top:var(--wf-nav-offset)!important}}
+@media (min-width:992px) and (max-width:1080px){body{padding-top:var(--wf-nav-offset)!important}}
+/* On wide screens the site menu bar is see-through and sits over the hero */
+@media (min-width:1081px){.hero-in{padding-top:152px!important}}
 /* Space for the site's Call / Enroll bar at the bottom of phones and tablets */
 @media (max-width:1080px){body{padding-bottom:84px}}
 
@@ -484,5 +486,6 @@ g("calc").addEventListener("click",function(e){var b=e.target.closest&&e.target.
 upd("weekly");
 })();
 </script>
+<script>/* Tell the site menu bar when this page is scrolled, so it can turn solid */(function(){if(window.parent===window)return;var l=null;function f(){var v=(window.scrollY||document.documentElement.scrollTop)>10;if(v!==l){l=v;try{parent.postMessage({arxScrolled:v},"*")}catch(e){}}}addEventListener("scroll",f,{passive:true});f();})();</script>
 </body>
 </html>
