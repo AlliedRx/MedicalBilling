@@ -71,7 +71,7 @@
 <li>NHA CMAA: 85% AlliedRx pass rate, compared with a 75% national average. Above the national average for the Certified Medical Administrative Assistant exam.</li>
 <li>AMCA CMAA: 88% AlliedRx pass rate, compared with a 78% national average. Above the AMCA national average.</li></ul>
 <h2>Admissions requirements</h2><ul><li>Must be 18 years of age or older to register for this program</li><li>Attending high school, hold a GED certificate, or be a high school graduate</li><li>Access to internet and a computer, tablet or mobile device to reach the online learning platform</li></ul>
-<h2>Accreditation and approvals</h2><ul><li>NHA (National Healthcareer Association): prepares you to sit for the Certified Medical Administrative Assistant (CMAA) exam.</li><li>AMCA (American Medical Certification Association): approved to prepare candidates for the AMCA administrative assistant certification.</li><li>SCHEV (State Council of Higher Education for Virginia): certified to operate as a postsecondary school in Virginia.</li><li>AMT (American Medical Technologists): recognized pathway toward the CMAS administrative specialist credential.</li><li>Funding: DoD MYCAA, WIOA workforce grants, Army Credentialing Assistance and AirForce COOL.</li></ul>
+<h2>Accreditation and approvals</h2><ul><li>NHA (National Healthcareer Association): prepares you to sit for the Certified Medical Administrative Assistant (CMAA) exam.</li><li>AMCA (American Medical Certification Association): approved to prepare candidates for the AMCA administrative assistant certification.</li><li>SCHEV (State Council of Higher Education for Virginia): certified to operate as a postsecondary school in Virginia.</li><li>Funding: DoD MYCAA, WIOA workforce grants, Army Credentialing Assistance and AirForce COOL.</li></ul>
 <h2>Frequently asked questions</h2>
 <h3>Is this program 100% online?</h3><p>Yes. The entire program — coursework and administrative simulations — is completed online and self-paced, with no campus visits required.</p>
 <h3>How long does it take to complete?</h3><p>The traditional timeline is 12 weeks, but because it&#x27;s self-paced you can move faster or slower to fit your schedule. You retain access to learning content for 6 months.</p>
@@ -1571,7 +1571,7 @@
 
         <!-- featured accrediting bodies -->
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px;">
-          <sc-for list="{{ accredBodies }}" as="ab" hint-placeholder-count="4">
+          <sc-for list="{{ accredBodies }}" as="ab" hint-placeholder-count="3">
             <a href="{{ ab.href }}" target="_blank" rel="noopener" style="background:#fff;border:1px solid var(--border);border-radius:16px;padding:20px 18px;box-shadow:var(--shadow-xs);display:flex;flex-direction:column;gap:9px;text-decoration:none;transition:border-color .15s,box-shadow .15s,transform .15s;" style-hover="border-color:var(--indigo-600);box-shadow:var(--shadow-sm);transform:translateY(-2px);">
               <div style="display:flex;align-items:center;justify-content:space-between;"><span style="width:38px;height:38px;border-radius:11px;background:var(--surface-violet);display:flex;align-items:center;justify-content:center;"><i data-lucide="badge-check" style="width:19px;height:19px;color:var(--indigo-600);"></i></span><i data-lucide="arrow-up-right" style="width:16px;height:16px;color:var(--slate-400);"></i></div>
               <div style="font-size:19px;font-weight:800;color:var(--navy-850);letter-spacing:-0.01em;line-height:1.1;">{{ ab.abbr }}</div>
@@ -1844,7 +1844,6 @@ class Component extends DCLogic {
       { abbr: "NHA", name: "National Healthcareer Association", desc: "Prepares you to sit for the Certified Medical Administrative Assistant (CMAA) exam.", href: "https://www.nhanow.com" },
       { abbr: "AMCA", name: "American Medical Certification Association", desc: "Approved to prepare candidates for the AMCA administrative assistant certification.", href: "https://www.amcaexams.com" },
       { abbr: "SCHEV", name: "State Council of Higher Education for Virginia", desc: "Certified to operate as a postsecondary school in Virginia.", href: "https://www.schev.edu" },
-      { abbr: "AMT", name: "American Medical Technologists", desc: "Recognized pathway toward the CMAS administrative specialist credential.", href: "https://www.americanmedtech.org" },
     ];
     const stateBoards = [
       "SCHEV-Certified School",
