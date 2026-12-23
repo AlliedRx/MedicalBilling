@@ -1539,29 +1539,27 @@
       </div>
 
       <div style="position:relative;display:flex;justify-content:center;">
-        <sc-for list="{{ passRates }}" as="r" hint-placeholder-count="1">
-          <div style="width:100%;max-width:520px;background:var(--glass-dark);backdrop-filter:var(--blur-card);-webkit-backdrop-filter:var(--blur-card);border:1px solid rgba(255,255,255,0.12);border-radius:18px;padding:28px 30px;">
+                  <div style="width:100%;max-width:520px;background:var(--glass-dark);backdrop-filter:var(--blur-card);-webkit-backdrop-filter:var(--blur-card);border:1px solid rgba(255,255,255,0.12);border-radius:18px;padding:28px 30px;">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;">
-              <span style="font-size:13px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:rgba(255,255,255,0.7);">{{ r.exam }}</span>
-              <span style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:var(--violet-400);background:rgba(167,139,250,0.16);border:1px solid rgba(167,139,250,0.32);padding:5px 11px;border-radius:30px;">{{ r.deltaShort }}</span>
+              <span style="font-size:13px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:rgba(255,255,255,0.7);">NHA · CPT</span>
+              <span style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:var(--violet-400);background:rgba(167,139,250,0.16);border:1px solid rgba(167,139,250,0.32);padding:5px 11px;border-radius:30px;">+10 pts</span>
             </div>
             <div style="display:flex;align-items:baseline;gap:10px;margin-bottom:20px;">
-              <span style="font-size:60px;font-weight:900;color:#fff;letter-spacing:-0.03em;line-height:0.9;">{{ r.rate }}</span>
+              <span style="font-size:60px;font-weight:900;color:#fff;letter-spacing:-0.03em;line-height:0.9;">90%+</span>
               <span style="font-size:14px;font-weight:600;color:rgba(255,255,255,0.65);">pass rate</span>
             </div>
             <div style="display:flex;flex-direction:column;gap:13px;">
               <div>
-                <div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;color:#fff;margin-bottom:6px;"><span>AlliedRx</span><span>{{ r.rate }}</span></div>
-                <div style="height:10px;background:rgba(255,255,255,0.12);border-radius:20px;overflow:hidden;"><div style="height:100%;width:{{ r.rateW }};background:linear-gradient(90deg,#585bfc,#a78bfa);border-radius:20px;"></div></div>
+                <div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;color:#fff;margin-bottom:6px;"><span>AlliedRx</span><span>90%+</span></div>
+                <div style="height:10px;background:rgba(255,255,255,0.12);border-radius:20px;overflow:hidden;"><div style="height:100%;width:90%;background:linear-gradient(90deg,#585bfc,#a78bfa);border-radius:20px;"></div></div>
               </div>
               <div>
-                <div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:600;color:rgba(255,255,255,0.6);margin-bottom:6px;"><span>National average</span><span>{{ r.nat }}</span></div>
-                <div style="height:10px;background:rgba(255,255,255,0.12);border-radius:20px;overflow:hidden;"><div style="height:100%;width:{{ r.natW }};background:rgba(255,255,255,0.34);border-radius:20px;"></div></div>
+                <div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:600;color:rgba(255,255,255,0.6);margin-bottom:6px;"><span>National average</span><span>80%</span></div>
+                <div style="height:10px;background:rgba(255,255,255,0.12);border-radius:20px;overflow:hidden;"><div style="height:100%;width:80%;background:rgba(255,255,255,0.34);border-radius:20px;"></div></div>
               </div>
             </div>
-            <div style="margin-top:16px;font-size:12.5px;color:rgba(255,255,255,0.62);line-height:1.5;">{{ r.note }}</div>
+            <div style="margin-top:16px;font-size:12.5px;color:rgba(255,255,255,0.62);line-height:1.5;">Above the NHA CPT national average</div>
           </div>
-        </sc-for>
       </div>
 
       <p style="position:relative;text-align:center;font-size:12px;color:rgba(255,255,255,0.5);margin:20px 0 0;">*Pass-rate figures reflect AlliedRx reported NHA CPT results for the 2025 testing year. National average: NHA CPT ≈ 80%.</p>
@@ -1640,14 +1638,24 @@
 
         <!-- featured accrediting bodies -->
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px;">
-          <sc-for list="{{ accredBodies }}" as="ab" hint-placeholder-count="3">
-            <a href="{{ ab.href }}" target="_blank" rel="noopener" style="background:#fff;border:1px solid var(--border);border-radius:16px;padding:20px 18px;box-shadow:var(--shadow-xs);display:flex;flex-direction:column;gap:9px;text-decoration:none;transition:border-color .15s,box-shadow .15s,transform .15s;" style-hover="border-color:var(--indigo-600);box-shadow:var(--shadow-sm);transform:translateY(-2px);">
+                      <a href="https://www.nhanow.com" target="_blank" rel="noopener" style="background:#fff;border:1px solid var(--border);border-radius:16px;padding:20px 18px;box-shadow:var(--shadow-xs);display:flex;flex-direction:column;gap:9px;text-decoration:none;transition:border-color .15s,box-shadow .15s,transform .15s;" style-hover="border-color:var(--indigo-600);box-shadow:var(--shadow-sm);transform:translateY(-2px);">
               <div style="display:flex;align-items:center;justify-content:space-between;"><span style="width:38px;height:38px;border-radius:11px;background:var(--surface-violet);display:flex;align-items:center;justify-content:center;"><i data-lucide="badge-check" style="width:19px;height:19px;color:var(--indigo-600);"></i></span><i data-lucide="arrow-up-right" style="width:16px;height:16px;color:var(--slate-400);"></i></div>
-              <div style="font-size:19px;font-weight:800;color:var(--navy-850);letter-spacing:-0.01em;line-height:1.1;">{{ ab.abbr }}</div>
-              <div style="font-size:12px;font-weight:700;color:var(--indigo-600);line-height:1.3;">{{ ab.name }}</div>
-              <p style="font-size:12.5px;color:var(--slate-500);line-height:1.5;margin:0;">{{ ab.desc }}</p>
+              <div style="font-size:19px;font-weight:800;color:var(--navy-850);letter-spacing:-0.01em;line-height:1.1;">NHA</div>
+              <div style="font-size:12px;font-weight:700;color:var(--indigo-600);line-height:1.3;">National Healthcareer Association</div>
+              <p style="font-size:12.5px;color:var(--slate-500);line-height:1.5;margin:0;">Approved to prepare candidates for the CPT certification exam.</p>
             </a>
-          </sc-for>
+            <a href="https://www.amcaexams.com" target="_blank" rel="noopener" style="background:#fff;border:1px solid var(--border);border-radius:16px;padding:20px 18px;box-shadow:var(--shadow-xs);display:flex;flex-direction:column;gap:9px;text-decoration:none;transition:border-color .15s,box-shadow .15s,transform .15s;" style-hover="border-color:var(--indigo-600);box-shadow:var(--shadow-sm);transform:translateY(-2px);">
+              <div style="display:flex;align-items:center;justify-content:space-between;"><span style="width:38px;height:38px;border-radius:11px;background:var(--surface-violet);display:flex;align-items:center;justify-content:center;"><i data-lucide="badge-check" style="width:19px;height:19px;color:var(--indigo-600);"></i></span><i data-lucide="arrow-up-right" style="width:16px;height:16px;color:var(--slate-400);"></i></div>
+              <div style="font-size:19px;font-weight:800;color:var(--navy-850);letter-spacing:-0.01em;line-height:1.1;">AMCA</div>
+              <div style="font-size:12px;font-weight:700;color:var(--indigo-600);line-height:1.3;">American Medical Certification Association</div>
+              <p style="font-size:12.5px;color:var(--slate-500);line-height:1.5;margin:0;">Recognized provider of allied health certification pathways.</p>
+            </a>
+            <a href="https://www.schev.edu" target="_blank" rel="noopener" style="background:#fff;border:1px solid var(--border);border-radius:16px;padding:20px 18px;box-shadow:var(--shadow-xs);display:flex;flex-direction:column;gap:9px;text-decoration:none;transition:border-color .15s,box-shadow .15s,transform .15s;" style-hover="border-color:var(--indigo-600);box-shadow:var(--shadow-sm);transform:translateY(-2px);">
+              <div style="display:flex;align-items:center;justify-content:space-between;"><span style="width:38px;height:38px;border-radius:11px;background:var(--surface-violet);display:flex;align-items:center;justify-content:center;"><i data-lucide="badge-check" style="width:19px;height:19px;color:var(--indigo-600);"></i></span><i data-lucide="arrow-up-right" style="width:16px;height:16px;color:var(--slate-400);"></i></div>
+              <div style="font-size:19px;font-weight:800;color:var(--navy-850);letter-spacing:-0.01em;line-height:1.1;">SCHEV</div>
+              <div style="font-size:12px;font-weight:700;color:var(--indigo-600);line-height:1.3;">State Council of Higher Education for Virginia</div>
+              <p style="font-size:12.5px;color:var(--slate-500);line-height:1.5;margin:0;">Certified to operate as a postsecondary education institution.</p>
+            </a>
         </div>
 
         <!-- grouped approvals -->
@@ -1655,17 +1663,18 @@
           <div style="background:#fff;border:1px solid var(--border);border-radius:16px;padding:20px 20px;box-shadow:var(--shadow-xs);">
             <div style="display:flex;align-items:center;gap:9px;margin-bottom:14px;"><i data-lucide="landmark" style="width:17px;height:17px;color:var(--indigo-600);"></i><h3 style="font-size:12.5px;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;color:var(--navy-850);margin:0;">State &amp; Board Approvals</h3></div>
             <div style="display:flex;flex-wrap:wrap;gap:8px;">
-              <sc-for list="{{ stateBoards }}" as="sb" hint-placeholder-count="3">
-                <span style="display:inline-flex;align-items:center;gap:6px;background:var(--surface-violet);border:1px solid var(--border);border-radius:40px;padding:7px 14px;font-size:12.5px;font-weight:600;color:var(--navy-850);"><i data-lucide="check" style="width:13px;height:13px;color:var(--indigo-600);"></i>{{ sb }}</span>
-              </sc-for>
+                              <span style="display:inline-flex;align-items:center;gap:6px;background:var(--surface-violet);border:1px solid var(--border);border-radius:40px;padding:7px 14px;font-size:12.5px;font-weight:600;color:var(--navy-850);"><i data-lucide="check" style="width:13px;height:13px;color:var(--indigo-600);"></i>SCHEV Certified</span>
+                <span style="display:inline-flex;align-items:center;gap:6px;background:var(--surface-violet);border:1px solid var(--border);border-radius:40px;padding:7px 14px;font-size:12.5px;font-weight:600;color:var(--navy-850);"><i data-lucide="check" style="width:13px;height:13px;color:var(--indigo-600);"></i>NHA Approved</span>
+                <span style="display:inline-flex;align-items:center;gap:6px;background:var(--surface-violet);border:1px solid var(--border);border-radius:40px;padding:7px 14px;font-size:12.5px;font-weight:600;color:var(--navy-850);"><i data-lucide="check" style="width:13px;height:13px;color:var(--indigo-600);"></i>AMCA Recognized</span>
             </div>
           </div>
           <div style="background:#fff;border:1px solid var(--border);border-radius:16px;padding:20px 20px;box-shadow:var(--shadow-xs);">
             <div style="display:flex;align-items:center;gap:9px;margin-bottom:14px;"><i data-lucide="shield-check" style="width:17px;height:17px;color:var(--indigo-600);"></i><h3 style="font-size:12.5px;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;color:var(--navy-850);margin:0;">Military &amp; Workforce Funding</h3></div>
             <div style="display:flex;flex-wrap:wrap;gap:8px;">
-              <sc-for list="{{ fundingApprovals }}" as="fa" hint-placeholder-count="4">
-                <span style="display:inline-flex;align-items:center;gap:6px;background:var(--surface-violet);border:1px solid var(--border);border-radius:40px;padding:7px 14px;font-size:12.5px;font-weight:600;color:var(--navy-850);"><i data-lucide="check" style="width:13px;height:13px;color:var(--indigo-600);"></i>{{ fa }}</span>
-              </sc-for>
+                              <span style="display:inline-flex;align-items:center;gap:6px;background:var(--surface-violet);border:1px solid var(--border);border-radius:40px;padding:7px 14px;font-size:12.5px;font-weight:600;color:var(--navy-850);"><i data-lucide="check" style="width:13px;height:13px;color:var(--indigo-600);"></i>DoD MYCAA Scholarship</span>
+                <span style="display:inline-flex;align-items:center;gap:6px;background:var(--surface-violet);border:1px solid var(--border);border-radius:40px;padding:7px 14px;font-size:12.5px;font-weight:600;color:var(--navy-850);"><i data-lucide="check" style="width:13px;height:13px;color:var(--indigo-600);"></i>WIOA Workforce</span>
+                <span style="display:inline-flex;align-items:center;gap:6px;background:var(--surface-violet);border:1px solid var(--border);border-radius:40px;padding:7px 14px;font-size:12.5px;font-weight:600;color:var(--navy-850);"><i data-lucide="check" style="width:13px;height:13px;color:var(--indigo-600);"></i>Army Credentialing Assistance</span>
+                <span style="display:inline-flex;align-items:center;gap:6px;background:var(--surface-violet);border:1px solid var(--border);border-radius:40px;padding:7px 14px;font-size:12.5px;font-weight:600;color:var(--navy-850);"><i data-lucide="check" style="width:13px;height:13px;color:var(--indigo-600);"></i>AirForce COOL</span>
             </div>
           </div>
         </div>
