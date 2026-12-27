@@ -86,6 +86,8 @@ section{padding:48px 0 8px}
 .offer .k{font-size:11px;font-weight:800;letter-spacing:.08em;color:#F0ABFC}
 .offer .t{font-size:15px;font-weight:800;line-height:1.3}
 .offer .s{font-size:13px;color:#E7E4F7}
+.pick{margin:4px 0 -2px;text-align:center;font-size:14px;font-weight:700;color:#E7E4F7}
+.pick-btns .btn-white{font-size:16px;min-width:0!important}
 .duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 
 /* promo switch: free registration through Dec 31, 2026 */
@@ -220,7 +222,7 @@ a.row:hover b{color:#D8B4FE}
   .close{margin:72px auto 0;padding:48px;text-align:center;align-items:center}
   .close .btn{min-width:280px}
   .close .checks{justify-content:center}
-  .close-btns{display:flex;flex-direction:row;gap:12px;justify-content:center}
+  .close-btns{display:flex;flex-direction:row;gap:12px;justify-content:center;align-items:flex-end}
   .logos.l4 div{height:72px}
   .logos.l4 img{max-height:54px}
   .foot{padding:40px 32px 48px}
@@ -254,15 +256,16 @@ a.row:hover b{color:#D8B4FE}
       <div><b>Tue or Sat</b><span>Campus labs</span></div>
       <div><b>400</b><span>Clock hours</span></div>
     </div>
-    <a class="offer promo-on" href="https://register.alliedrxtraining.com/register" target="_top">
+    <a class="offer promo-on" href="#enroll">
       <span class="badge"><b>$0</b><small>REG. FEE</small></span>
       <span class="txt"><span class="k">END-OF-YEAR SPECIAL</span><span class="t">Free registration through Dec&nbsp;31</span><span class="s">Start a payment plan with as little as $99&nbsp;down&nbsp;→</span></span>
     </a>
-    <a class="offer promo-off" href="https://register.alliedrxtraining.com/register" target="_top">
+    <a class="offer promo-off" href="#enroll">
       <span class="badge"><b>$49</b><small>REG. FEE</small></span>
       <span class="txt"><span class="k">NEXT CAMPUS CLASSES</span><span class="t">Register online in about 10 minutes</span><span class="s">The $49 fee covers your background check and drug test →</span></span>
     </a>
-    <a class="btn btn-white" href="https://register.alliedrxtraining.com/register" target="_top">Enroll Today →</a>
+    <p class="pick" id="enroll">Enroll Today: choose your class</p>
+      <div class="duo pick-btns"><a class="btn btn-white" href="https://register.alliedrxtraining.com/register?program=ccma-weekend-january-2027" target="_top">Sat · Jan 23 →</a><a class="btn btn-white" href="https://register.alliedrxtraining.com/register?program=january-2027-ccma-hybrid-program" target="_top">Tue · Jan 26 →</a></div>
     <div class="duo">
       <a class="btn btn-ghost" href="https://www.alliedrxtraining.com/getmoreinfo" target="_top">Free Info</a>
       <a class="btn btn-mil" href="https://www.alliedrxtraining.com/military" target="_top"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C5F08A" stroke-width="2" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>Military</a>
@@ -328,7 +331,7 @@ a.row:hover b{color:#D8B4FE}
           <div class="bar"><span class="n sm">Nat. avg ~80%</span><span class="tr"><i class="nat" style="width:80%"></i></span></div>
         </div>
       </div>
-      <span class="fine">AlliedRx-reported results, 2025 testing year. National averages are approximate.</span>
+      <span class="fine">AlliedRx-reported results. National averages are approximate.</span>
     </section>
 
     <section class="stack" id="curriculum">
@@ -374,7 +377,7 @@ a.row:hover b{color:#D8B4FE}
       <div class="logos l3">
         <div><img src="img/ccma-campus/nha.png" alt="NHA, National Healthcareer Association"></div>
         <div><img src="img/ccma-campus/amca.png" alt="AMCA, American Medical Certification Association"></div>
-        <div><img src="img/ccma-campus/amt.png" alt="AMT, American Medical Technologists"></div>
+        <div><img src="img/ccma-campus/ncct.png" alt="NCCT, National Center for Competency Testing"></div>
       </div>
       <span style="font-size:14px;color:#CFCBE8">Also: SCHEV approved · WIOA · Military funding accepted</span>
     </section>
@@ -407,7 +410,8 @@ a.row:hover b{color:#D8B4FE}
         <div class="step"><span class="num">02</span><span><b>Complete orientation</b><span class="d">Log in to your student portal and pick your tuition plan.</span></span></div>
         <div class="step"><span class="num">03</span><span><b>Add your campus class</b><span class="d">Pick Tuesdays or Saturdays. A $99 deposit starts your payment plan.</span></span></div>
       </div>
-      <a class="btn btn-white" href="https://register.alliedrxtraining.com/register" target="_top">Enroll Today →</a>
+      <p class="pick">Enroll Today: choose your class</p>
+      <div class="duo pick-btns"><a class="btn btn-white" href="https://register.alliedrxtraining.com/register?program=ccma-weekend-january-2027" target="_top">Sat · Jan 23 →</a><a class="btn btn-white" href="https://register.alliedrxtraining.com/register?program=january-2027-ccma-hybrid-program" target="_top">Tue · Jan 26 →</a></div>
     </section>
 
     <section class="stack" id="admissions">
@@ -448,7 +452,9 @@ a.row:hover b{color:#D8B4FE}
     <h2 class="h2">Save your seat in the medical assistant campus class.</h2>
     <p style="font-size:16px;color:#E7E4F7">Register by Jan 11, 2027. Seats are held once your payment is in.</p>
     <div class="close-btns stack">
-      <a class="btn btn-white" href="https://register.alliedrxtraining.com/register" target="_top">Enroll Today →</a>
+      <div class="stack" style="gap:8px;flex:1;max-width:600px">
+      <p class="pick">Enroll Today: choose your class</p>
+      <div class="duo pick-btns"><a class="btn btn-white" href="https://register.alliedrxtraining.com/register?program=ccma-weekend-january-2027" target="_top">Sat · Jan 23 →</a><a class="btn btn-white" href="https://register.alliedrxtraining.com/register?program=january-2027-ccma-hybrid-program" target="_top">Tue · Jan 26 →</a></div></div>
       <a class="btn btn-ghost" href="https://www.alliedrxtraining.com/getmoreinfo" target="_top">Request Free Info</a>
     </div>
     <div class="checks"><span>✓ WIOA Approved</span><span>✓ Military Funding</span><span>✓ Payment Plans</span></div>
