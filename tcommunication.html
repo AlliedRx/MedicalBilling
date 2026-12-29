@@ -940,7 +940,7 @@
                             <div class="option-text">Minimize their experience: "Other patients don't complain. You're overreacting."</div>
                         </label>
                     </div>
-                    <button class="btn" onclick="submitScenario(1, 'C')">Submit Response</button>
+                    <button class="btn" onclick="submitScenario(1, 'B')">Submit Response</button>
                     <div class="feedback-message" id="feedback-1"></div>
                 </div>
 
@@ -973,7 +973,7 @@
                             <div class="option-text">Appear judgmental: "Well, stress is a part of life. Everyone deals with it."</div>
                         </label>
                     </div>
-                    <button class="btn" onclick="submitScenario(2, 'B')">Submit Response</button>
+                    <button class="btn" onclick="submitScenario(2, 'A')">Submit Response</button>
                     <div class="feedback-message" id="feedback-2"></div>
                 </div>
 
@@ -1006,7 +1006,7 @@
                             <div class="option-text">Ignore their emotional state: "The results are here. Sign these forms and you're done."</div>
                         </label>
                     </div>
-                    <button class="btn" onclick="submitScenario(3, 'D')">Submit Response</button>
+                    <button class="btn" onclick="submitScenario(3, 'C')">Submit Response</button>
                     <div class="feedback-message" id="feedback-3"></div>
                 </div>
 
@@ -1082,7 +1082,7 @@
                             </label>
                             <label class="quiz-option">
                                 <input type="radio" name="q3" value="B">
-                                <span class="quiz-option-text">D) Panic, Avoidance, Despair, Reconciliation, Relief</span>
+                                <span class="quiz-option-text">B) Panic, Avoidance, Despair, Reconciliation, Relief</span>
                             </label>
                             <label class="quiz-option">
                                 <input type="radio" name="q3" value="C">
@@ -1090,7 +1090,7 @@
                             </label>
                             <label class="quiz-option">
                                 <input type="radio" name="q3" value="D">
-                                <span class="quiz-option-text">B) Denial, Anger, Bargaining, Depression, Acceptance</span>
+                                <span class="quiz-option-text">D) Denial, Anger, Bargaining, Depression, Acceptance</span>
                             </label>
                         </div>
                     </div>
@@ -1104,11 +1104,11 @@
                             </label>
                             <label class="quiz-option">
                                 <input type="radio" name="q4" value="B">
-                                <span class="quiz-option-text">C) Empathetic and assertive</span>
+                                <span class="quiz-option-text">B) Empathetic and assertive</span>
                             </label>
                             <label class="quiz-option">
                                 <input type="radio" name="q4" value="C">
-                                <span class="quiz-option-text">B) Passive and avoidant</span>
+                                <span class="quiz-option-text">C) Passive and avoidant</span>
                             </label>
                             <label class="quiz-option">
                                 <input type="radio" name="q4" value="D">
@@ -1126,11 +1126,11 @@
                             </label>
                             <label class="quiz-option">
                                 <input type="radio" name="q5" value="B">
-                                <span class="quiz-option-text">C) Assume you know what's best for the patient</span>
+                                <span class="quiz-option-text">B) Assume you know what's best for the patient</span>
                             </label>
                             <label class="quiz-option">
                                 <input type="radio" name="q5" value="C">
-                                <span class="quiz-option-text">B) Be aware of cultural differences, ask clarifying questions, and respect individual preferences</span>
+                                <span class="quiz-option-text">C) Be aware of cultural differences, ask clarifying questions, and respect individual preferences</span>
                             </label>
                             <label class="quiz-option">
                                 <input type="radio" name="q5" value="D">
@@ -1275,22 +1275,22 @@
 
             const messages = {
                 1: {
-                    B: "Incorrect. Frustration damages the therapeutic relationship and violates professional communication standards.",
+                    B: "Correct! Acknowledging emotions and offering support demonstrates empathy and builds trust with anxious patients.",
                     A: "Incorrect. Dismissing concerns shows lack of empathy and can increase patient anxiety.",
-                    C: "Correct! Acknowledging emotions and offering support demonstrates empathy and builds trust with anxious patients.",
+                    C: "Incorrect. Frustration damages the therapeutic relationship and violates professional communication standards.",
                     D: "Incorrect. Patients have valid feelings; minimizing them is non-therapeutic."
                 },
                 2: {
-                    A: "Incorrect. Changing the subject signals that you don't care about important patient concerns.",
-                    B: "Correct! Active listening shows the patient you care about their wellbeing and communicates their concerns to the healthcare team.",
+                    A: "Correct! Active listening shows the patient you care about their wellbeing and communicates their concerns to the healthcare team.",
+                    B: "Incorrect. Changing the subject signals that you don't care about important patient concerns.",
                     C: "Incorrect. Offering unsolicited advice is non-therapeutic and may seem dismissive.",
                     D: "Incorrect. Appearing judgmental creates barriers to effective communication."
                 },
                 3: {
-                    C: "Incorrect. Ignoring emotional distress fails to provide emotional support during a vulnerable time.",
+                    C: "Correct! Showing empathy while providing practical information supports the patient through difficult emotions and their next steps.",
                     A: "Incorrect. Rushing emotional responses is non-therapeutic and unprofessional.",
                     B: "Incorrect. False reassurance is dishonest and damages trust when the patient seeks additional testing.",
-                    D: "Correct! Showing empathy while providing practical information supports the patient through difficult emotions and their next steps."
+                    D: "Incorrect. Ignoring emotional distress fails to provide emotional support during a vulnerable time."
                 }
             };
 

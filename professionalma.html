@@ -926,7 +926,7 @@
                             <div class="option-text">Ignore the comment and continue your duties; appearance doesn't affect your competence.</div>
                         </label>
                     </div>
-                    <button class="btn" onclick="submitScenario(1, 'A')">Submit Response</button>
+                    <button class="btn" onclick="submitScenario(1, 'B')">Submit Response</button>
                     <div class="feedback-message" id="feedback-1"></div>
                 </div>
 
@@ -960,7 +960,7 @@
                             <div class="option-text">Tell your colleague to ask the patient directly and stay out of it.</div>
                         </label>
                     </div>
-                    <button class="btn" onclick="submitScenario(2, 'C')">Submit Response</button>
+                    <button class="btn" onclick="submitScenario(2, 'B')">Submit Response</button>
                     <div class="feedback-message" id="feedback-2"></div>
                 </div>
 
@@ -1263,15 +1263,15 @@
 
             const messages = {
                 1: {
-                    B: "Incorrect. Uniforms establish professional credibility and trust.",
-                    A: "Correct! Professional appearance builds patient trust and credibility.",
+                    B: "Correct! Professional appearance builds patient trust and credibility.",
+                    A: "Incorrect. Uniforms establish professional credibility and trust.",
                     C: "Incorrect. You should address this personally, not deflect.",
                     D: "Incorrect. Professional presentation matters in healthcare settings."
                 },
                 2: {
-                    B: "Incorrect. Any patient information shared without consent violates confidentiality.",
+                    B: "Correct! Patient confidentiality applies in all circumstances, including with friends.",
                     A: "Incorrect. Personal relationships don't override HIPAA requirements.",
-                    C: "Correct! Patient confidentiality applies in all circumstances, including with friends.",
+                    C: "Incorrect. Any patient information shared without consent violates confidentiality.",
                     D: "Incorrect. You have a responsibility to protect patient information."
                 },
                 3: {
