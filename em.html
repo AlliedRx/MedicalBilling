@@ -246,14 +246,14 @@
 
                 <div class="scenario-container">
                     <div class="scenario"><div class="scenario-title"><span class="scenario-icon">🩺</span>Scenario 3: Established Patient Follow-up</div>
-                        <div class="scenario-content">An established patient with stable chronic conditions comes in. History and exam are straightforward, and management is continued on current medications with no changes. What is the appropriate code?</div></div>
+                        <div class="scenario-content">An established patient with two stable chronic conditions comes in for follow-up. The physician reviews both conditions and continues the current prescription medications with no changes. What is the appropriate code?</div></div>
                     <div class="options-container">
                         <label class="option-label" data-scenario="3" data-answer="A"><input type="radio" name="scenario3" class="option-radio" value="A"><div class="option-text">99211 (Minimal/brief established patient visit)</div></label>
                         <label class="option-label" data-scenario="3" data-answer="B"><input type="radio" name="scenario3" class="option-radio" value="B"><div class="option-text">99212 (Straightforward established patient)</div></label>
                         <label class="option-label" data-scenario="3" data-answer="C"><input type="radio" name="scenario3" class="option-radio" value="C"><div class="option-text">99214 (Moderate-complexity established patient)</div></label>
                         <label class="option-label" data-scenario="3" data-answer="D"><input type="radio" name="scenario3" class="option-radio" value="D"><div class="option-text">99215 (High-complexity established patient)</div></label>
                     </div>
-                    <button class="btn" onclick="submitScenario(3, 'B')">Submit Response</button>
+                    <button class="btn" onclick="submitScenario(3, 'C')">Submit Response</button>
                     <div class="feedback-message" id="feedback-3"></div>
                 </div>
 
@@ -291,11 +291,11 @@
                     </div>
 
                     <div class="quiz-question">
-                        <div class="quiz-question-text">4. When can time be the ONLY determining factor for E/M code level?</div>
-                        <div class="quiz-options"><label class="quiz-option"><input type="radio" name="q4" value="A"><span class="quiz-option-text">A) Always; time is the primary factor in all visits</span></label>
-                            <label class="quiz-option"><input type="radio" name="q4" value="B"><span class="quiz-option-text">B) For new patient visits over 100 minutes</span></label>
-                            <label class="quiz-option"><input type="radio" name="q4" value="C"><span class="quiz-option-text">C) For established patient offices visits only</span></label>
-                            <label class="quiz-option"><input type="radio" name="q4" value="D"><span class="quiz-option-text">D) When >50% of the visit is spent on counseling or care coordination</span></label></div>
+                        <div class="quiz-question-text">4. When can time be used to choose the E/M level for an office visit?</div>
+                        <div class="quiz-options"><label class="quiz-option"><input type="radio" name="q4" value="A"><span class="quiz-option-text">A) Never; only MDM can be used</span></label>
+                            <label class="quiz-option"><input type="radio" name="q4" value="B"><span class="quiz-option-text">B) Only for new patient visits over 100 minutes</span></label>
+                            <label class="quiz-option"><input type="radio" name="q4" value="C"><span class="quiz-option-text">C) Only when more than 50% of the visit is counseling</span></label>
+                            <label class="quiz-option"><input type="radio" name="q4" value="D"><span class="quiz-option-text">D) When the total time on the date of the visit is documented</span></label></div>
                     </div>
 
                     <div class="quiz-question">
@@ -383,7 +383,7 @@
             const messages = {
                 1: { A: "Incorrect. Code 99201 was deleted in 2021. A straightforward new patient visit now codes 99202.", B: "Correct! New patient with straightforward MDM codes 99202.", C: "Incorrect. This is a new patient, not established.", D: "Incorrect. MDM is straightforward, not moderate." },
                 2: { C: "Correct! High complexity established patient with extensive workup codes 99215.", A: "Incorrect. Minimal complexity is 99211, not high.", B: "Incorrect. Moderate complexity is 99214, not high.", D: "Incorrect. This is an established patient, 99205 is new patient." },
-                3: { B: "Correct! Straightforward established patient follow-up codes 99212.", A: "Incorrect. Minimal is 99211 with no/limited exam.", C: "Incorrect. Moderate is 99214.", D: "Incorrect. High complexity is 99215." }
+                3: { B: "Incorrect. 99212 is for straightforward MDM, such as one minor problem.", A: "Incorrect. Minimal is 99211 with no/limited exam.", C: "Correct! Two or more stable chronic conditions with prescription drug management is moderate MDM, which codes 99214.", D: "Incorrect. High complexity is 99215." }
             };
             feedback.textContent = messages[scenarioNum][selectedAnswer];
             feedback.classList.add('show', isCorrect ? 'correct' : 'incorrect');

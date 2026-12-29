@@ -553,7 +553,7 @@
                             Scenario 1: Modifier Application
                         </div>
                         <div class="scenario-content">
-                            A physician performs a colonoscopy on a patient with a known history of polyps. Two polyps are removed and sent for pathology. What modifier must be appended to the colonoscopy code to indicate multiple procedures?
+                            A physician performs a colonoscopy on a patient with a known history of polyps. One polyp is removed with a snare. A second polyp, in a different part of the colon, is removed with biopsy forceps. Each method has its own code. What modifier is added to the second code to show it is a separate procedure?
                         </div>
                     </div>
                     <div class="options-container">
@@ -563,7 +563,7 @@
                         </label>
                         <label class="option-label" data-scenario="1" data-answer="B">
                             <input type="radio" name="scenario1" class="option-radio" value="B">
-                            <div class="option-text">Modifier -59 (Distinct Procedural Service) or -91 if bilateral</div>
+                            <div class="option-text">Modifier -59 (Distinct Procedural Service)</div>
                         </label>
                         <label class="option-label" data-scenario="1" data-answer="C">
                             <input type="radio" name="scenario1" class="option-radio" value="C">
@@ -574,7 +574,7 @@
                             <div class="option-text">Modifier -25 (Significant, Separately Identifiable E/M Service)</div>
                         </label>
                     </div>
-                    <button class="btn" onclick="submitScenario(1, 'A')">Submit Response</button>
+                    <button class="btn" onclick="submitScenario(1, 'B')">Submit Response</button>
                     <div class="feedback-message" id="feedback-1"></div>
                 </div>
 
@@ -706,7 +706,7 @@
                         <div class="quiz-options">
                             <label class="quiz-option">
                                 <input type="radio" name="q3" value="A">
-                                <span class="quiz-option-text">A) 99201-99499</span>
+                                <span class="quiz-option-text">A) 99202-99499</span>
                             </label>
                             <label class="quiz-option">
                                 <input type="radio" name="q3" value="B">
@@ -728,7 +728,7 @@
                         <div class="quiz-options">
                             <label class="quiz-option">
                                 <input type="radio" name="q4" value="A">
-                                <span class="quiz-option-text">A) Complexity of the patient visit based on history, exam, and medical decision-making</span>
+                                <span class="quiz-option-text">A) Complexity of the patient visit based on medical decision-making or total time</span>
                             </label>
                             <label class="quiz-option">
                                 <input type="radio" name="q4" value="B">
@@ -867,8 +867,8 @@
 
             const messages = {
                 1: {
-                    A: "Correct! Modifier -59 or -91 shows distinct procedural services.",
-                    B: "Incorrect. One code covers the base procedure, but separate removals need modifiers.",
+                    A: "Incorrect. One code covers polyps removed by the same method. Different methods at different sites are coded separately.",
+                    B: "Correct! Modifier -59 shows a distinct procedural service: a different site and a different removal method.",
                     C: "Incorrect. Modifier -26 is for professional component only.",
                     D: "Incorrect. Modifier -25 is for E/M services, not procedural distinction."
                 },
