@@ -225,6 +225,21 @@ a.row:hover b{color:#D8B4FE}
   .logos.l4 img{max-height:54px}
   .foot{padding:40px 32px 48px}
 }
+
+/* ===== Video hero, same as the homepage hero (Dec 2026) ===== */
+.hero{background:#08081c}
+.hero-photo video{width:100%;height:100%;object-fit:cover;display:block}
+@media (max-width:759px){
+  .hero-photo{height:360px}
+  .hero-photo::after{background:linear-gradient(180deg,rgba(8,8,28,.25) 0%,rgba(8,8,28,0) 35%,rgba(8,8,28,.55) 75%,#100E27 100%)}
+  .hero-in{padding-top:270px}
+}
+@media (min-width:992px){
+  .hero{min-height:660px;display:flex;align-items:center}
+  .hero-photo{left:0;right:0;top:0;bottom:0;width:100%;height:auto}
+  .hero-photo::after{background:linear-gradient(105deg,rgba(8,8,28,.9) 0%,rgba(8,8,28,.82) 24%,rgba(10,10,34,.5) 46%,rgba(10,10,34,0) 72%),linear-gradient(180deg,rgba(16,14,39,0) 80%,#100E27 100%)}
+  .hero-in{width:100%}
+}
 </style>
 <script>
 /* Free registration through Thursday, Dec 31, 2026 (Eastern). After that the page shows the $99 registration fee. */
@@ -236,7 +251,7 @@ a.row:hover b{color:#D8B4FE}
 <body>
 
 <header class="hero">
-  <div class="hero-photo"><img src="img/pharmacy-tech/hero.jpg" alt="Pharmacy technician counting tablets at a pharmacy counter" fetchpriority="high"></div>
+  <div class="hero-photo"><video id="arx-hero-video" autoplay muted playsinline preload="auto" poster="img/pharmacy-tech/hero.jpg" aria-hidden="true"><source src="https://public-assets.content-platform.envatousercontent.com/49a13d21-a38b-441d-92d6-776a73b55231/2a03b73a-ce15-4418-8961-ebf6fdc3bd0f/49a13d21-a38b-441d-92d6-776a73b55231/preview_540p_crf22_higher_quality.mp4" type="video/mp4"></video></div>
   <div class="hero-in">
     <span class="pill"><i></i>ASHP ACCREDITED · 100% ONLINE</span>
     <h1>Become a certified <span class="grad">Pharmacy Technician</span></h1>
@@ -489,5 +504,14 @@ upd("weekly");
 })();
 </script>
 <script>/* Tell the site menu bar when this page is scrolled, so it can turn solid */(function(){if(window.parent===window)return;var l=null;function f(){var v=(window.scrollY||document.documentElement.scrollTop)>10;if(v!==l){l=v;try{parent.postMessage({arxScrolled:v},"*")}catch(e){}}}addEventListener("scroll",f,{passive:true});f();})();</script>
+<script id="arx-hero-video-js">
+/* Homepage-style hero video: muted autoplay, then the next clip when one ends (same three clips as the homepage). */
+(function(){var vids=["https://public-assets.content-platform.envatousercontent.com/49a13d21-a38b-441d-92d6-776a73b55231/2a03b73a-ce15-4418-8961-ebf6fdc3bd0f/49a13d21-a38b-441d-92d6-776a73b55231/preview_540p_crf22_higher_quality.mp4","https://public-assets.content-platform.envatousercontent.com/f3eb8ebb-a35a-47aa-9868-e2ee2fda639a/0a3e854d-474c-42ff-be51-bbf725196f40/f3eb8ebb-a35a-47aa-9868-e2ee2fda639a/preview_540p_crf22_higher_quality.mp4","https://public-assets.content-platform.envatousercontent.com/0247e28b-5313-40ed-9895-9bf26101fb65/0d7c8ac0-6283-4cff-9793-c8e1eb014d62/0247e28b-5313-40ed-9895-9bf26101fb65/preview_540p_crf22_higher_quality.mp4"],i=0;
+function setup(){var v=document.getElementById('arx-hero-video');if(!v||v.__arx)return !!v;v.__arx=1;v.muted=true;v.setAttribute('muted','');
+v.addEventListener('ended',function(){i=(i+1)%vids.length;v.src=vids[i];var p=v.play();if(p&&p.catch)p.catch(function(){});});
+var p=v.play();if(p&&p.catch)p.catch(function(){});return true;}
+if(!setup()){var n=0,t=setInterval(function(){if(setup()||++n>40)clearInterval(t);},250);}
+})();
+</script>
 </body>
 </html>

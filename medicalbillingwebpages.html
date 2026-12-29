@@ -1187,6 +1187,19 @@
       [style*="z-index: 40"] { display: none !important; }
       html { scroll-padding-top: 24px !important; }
     }
+  
+    /* Video hero, same as the homepage hero (Dec 2026) */
+    @media (max-width: 600px) {
+      .arx-hero { align-items: flex-start !important; }
+      .arx-hero-vid { height: 360px !important; }
+      .arx-hero-shade { bottom: auto !important; height: 362px !important; background: linear-gradient(180deg,rgba(8,8,28,0.25) 0%,rgba(8,8,28,0) 35%,rgba(8,8,28,0.55) 75%,#08081c 100%) !important; }
+      .arx-hero-inner { padding-top: 270px !important; padding-left: 20px !important; padding-right: 20px !important; }
+    }
+    /* On wide screens the site menu bar is see-through and sits over the hero, like the homepage */
+    @media (min-width: 1081px) {
+      body { padding-top: 0 !important; }
+      .arx-hero-inner { padding-top: 154px !important; }
+    }
   </style>
 </helmet>
 
@@ -1205,28 +1218,13 @@
 
   <!-- HERO -->
   <!-- HERO (Option M style — navy; animation TBD) -->
-  <section style="position:relative;overflow:hidden;background:var(--navy-850);color:#fff;">
-    <div style="position:absolute;top:-120px;right:-90px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(124,108,219,0.45),rgba(124,108,219,0) 70%);pointer-events:none;"></div>
-    <div style="position:absolute;bottom:-160px;left:-120px;width:460px;height:460px;border-radius:50%;background:radial-gradient(circle,rgba(167,139,250,0.18),rgba(167,139,250,0) 70%);pointer-events:none;"></div>
-    <!-- HERO ANIMATION: drifting insurance-carrier chips + code tokens -->
-    <div data-hero-anim="mbc" style="position:absolute;inset:0;overflow:hidden;pointer-events:none;font-family:var(--font-sans);font-weight:800;letter-spacing:-0.01em;">
-      <span style="position:absolute;left:4%;bottom:-30px;font-size:20px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:700;letter-spacing:0.04em;white-space:nowrap;color:var(--violet-400);opacity:0;--pk:0.22;--r1:5deg;animation:heroFloat 15s linear -1s infinite;">Aetna</span>
-      <span style="position:absolute;left:14%;bottom:-30px;font-size:16px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:700;letter-spacing:0.04em;white-space:nowrap;color:var(--violet-400);opacity:0;--pk:0.16;--r1:-5deg;animation:heroFloat 18s linear -7s infinite;">Cigna</span>
-      <span style="position:absolute;left:25%;bottom:-30px;font-size:18px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:700;letter-spacing:0.04em;white-space:nowrap;color:var(--violet-400);opacity:0;--pk:0.20;--r1:8deg;animation:heroFloat 13s linear -3s infinite;">UnitedHealthcare</span>
-      <span style="position:absolute;left:38%;bottom:-30px;font-size:16px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:700;letter-spacing:0.04em;white-space:nowrap;color:var(--violet-400);opacity:0;--pk:0.15;--r1:-8deg;animation:heroFloat 17s linear -10s infinite;">Humana</span>
-      <span style="position:absolute;left:49%;bottom:-30px;font-size:18px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:700;letter-spacing:0.04em;white-space:nowrap;color:var(--violet-400);opacity:0;--pk:0.20;--r1:5deg;animation:heroFloat 14s linear -2s infinite;">Blue Cross Blue Shield</span>
-      <span style="position:absolute;left:64%;bottom:-30px;font-size:16px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:700;letter-spacing:0.04em;white-space:nowrap;color:var(--violet-400);opacity:0;--pk:0.15;--r1:6deg;animation:heroFloat 19s linear -13s infinite;">Anthem</span>
-      <span style="position:absolute;left:75%;bottom:-30px;font-size:18px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:700;letter-spacing:0.04em;white-space:nowrap;color:var(--violet-400);opacity:0;--pk:0.20;--r1:-6deg;animation:heroFloat 12s linear -5s infinite;">Kaiser Permanente</span>
-      <span style="position:absolute;left:88%;bottom:-30px;font-size:16px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:700;letter-spacing:0.04em;white-space:nowrap;color:var(--violet-400);opacity:0;--pk:0.16;--r1:7deg;animation:heroFloat 16s linear -9s infinite;">Medicare</span>
-      <span style="position:absolute;left:9%;bottom:-30px;font-size:20px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:700;letter-spacing:0.04em;color:var(--violet-400);opacity:0;--pk:0.22;--r1:6deg;animation:heroFloat 16s linear -4s infinite;">CPT</span>
-      <span style="position:absolute;left:20%;bottom:-30px;font-size:16px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:700;letter-spacing:0.04em;color:var(--violet-400);opacity:0;--pk:0.16;--r1:-6deg;animation:heroFloat 19s linear -11s infinite;">ICD-10</span>
-      <span style="position:absolute;left:32%;bottom:-30px;font-size:22px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:700;letter-spacing:0.04em;color:var(--violet-400);opacity:0;--pk:0.20;--r1:10deg;animation:heroFloat 14s linear -6s infinite;">99213</span>
-      <span style="position:absolute;left:44%;bottom:-30px;font-size:15px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:700;letter-spacing:0.04em;color:var(--violet-400);opacity:0;--pk:0.15;--r1:-10deg;animation:heroFloat 18s linear -2s infinite;">CBCS</span>
-      <span style="position:absolute;left:57%;bottom:-30px;font-size:15px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:700;letter-spacing:0.04em;color:var(--violet-400);opacity:0;--pk:0.14;--r1:4deg;animation:heroFloat 21s linear -15s infinite;">M54.5</span>
-      <span style="position:absolute;left:70%;bottom:-30px;font-size:18px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:700;letter-spacing:0.04em;color:var(--violet-400);opacity:0;--pk:0.21;--r1:12deg;animation:heroFloat 13s linear -8s infinite;">80053</span>
-      <span style="position:absolute;left:83%;bottom:-30px;font-size:16px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:700;letter-spacing:0.04em;color:var(--violet-400);opacity:0;--pk:0.16;--r1:-6deg;animation:heroFloat 17s linear -12s infinite;">HCPCS</span>
-    </div>
-    <div style="position:relative;z-index:2;display:grid;grid-template-columns:1.05fr 0.95fr;gap:50px;align-items:center;max-width:1240px;margin:0 auto;padding:64px 28px;">
+  <section class="arx-hero" style="position:relative;overflow:hidden;background:#08081c;color:#fff;min-height:660px;display:flex;align-items:center;">
+    <!-- VIDEO HERO: same video and shading as the homepage hero (Dec 2026) -->
+    <video id="arx-hero-video" class="arx-hero-vid" autoplay="" muted="" playsinline="" preload="auto" aria-hidden="true" style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;z-index:0;">
+      <source src="https://public-assets.content-platform.envatousercontent.com/49a13d21-a38b-441d-92d6-776a73b55231/2a03b73a-ce15-4418-8961-ebf6fdc3bd0f/49a13d21-a38b-441d-92d6-776a73b55231/preview_540p_crf22_higher_quality.mp4" type="video/mp4">
+    </video>
+    <div class="arx-hero-shade" style="position:absolute;inset:0;z-index:1;background:linear-gradient(105deg,rgba(8,8,28,0.9) 0%,rgba(8,8,28,0.82) 24%,rgba(10,10,34,0.5) 46%,rgba(10,10,34,0) 72%);pointer-events:none;"></div>
+    <div class="arx-hero-inner" style="position:relative;z-index:2;display:grid;grid-template-columns:1.05fr 0.95fr;gap:50px;align-items:center;width:100%;max-width:1240px;margin:0 auto;padding:64px 28px;">
       <div>
         <div style="display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.18);color:#fff;font-size:12.5px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;padding:8px 15px;border-radius:40px;margin-bottom:22px;"><i data-lucide="file-text" style="width:15px;height:15px;color:var(--violet-400);"></i>AAPC · NHA · AHIMA Exam Prep · 100% Online</div>
         <h1 style="font-size:clamp(34px,4.6vw,56px);font-weight:900;line-height:1.03;margin:0 0 18px;letter-spacing:-0.035em;color:#fff;">Become a <span style="background:var(--gradient-accent);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;">Medical Billing &amp; Coding</span> Specialist — <span style="background:var(--gradient-accent);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;">Entirely Online</span></h1>
@@ -2042,4 +2040,13 @@ try{var q=null;new MutationObserver(function(){if(q||document.getElementById("ar
 (function(){if(!window.ARX_FREE)return;var P=[["$49 Registration Fee \u00a0\u00b7\u00a0 Excludes Pharmacy Tech","Free Registration Through Dec 31"],["Register & Pay Enrollment Fee", "Register (Free Through Dec 31)"], ["Pay the $49 registration fee to get started right away.", "Registration is free through Dec 31, so you can get started right away."], ["Pay the $49 registration fee, which covers your background check and drug test processing.", "Registration is free through Dec 31."], ["reserve your seat with a $49 registration fee.", "reserve your seat. Registration is free through Dec 31."], ["Enrollment starts with a $49 registration fee, with payment plans", "Registration is free through Dec 31 (then $49), with payment plans"], ["plus a $49 registration fee.", "and registration is free through Dec 31 (then $49)."], ["Registration is just $49, which covers your background check and drug test processing.", "Registration is free through Dec 31 (then $49, which covers your background check and drug test processing)."], ["For most programs, the registration fee is $49 ($99 for Pharmacy Technician).", "Registration is free for every program through Dec 31. After that, the registration fee is $49 for most programs ($99 for Pharmacy Technician)."], ["$49 registration fee · $99 for Pharmacy Tech", "Free registration through Dec 31 (then $49, or $99 for Pharmacy Tech)"], ["tuition + $49 registration fee", "tuition, with free registration through Dec 31"], ["tuition + $99 registration fee", "tuition, with free registration through Dec 31"], ["$874 today", "$825 today"], ["$1,074 today", "$975 today"], ["PharmTech · $99 registration fee", "PharmTech · free registration through Dec 31"], ["$49 Registration Fee", "Free Registration Through Dec 31"], ["$49 registration fee", "free registration (through Dec 31)"], ["$49 fee", "Free reg."], ["$99 fee", "Free reg."]];
 function fix(root){var w=document.createTreeWalker(root||document.body,NodeFilter.SHOW_TEXT,null),n;while((n=w.nextNode())){var pn=n.parentNode&&n.parentNode.nodeName;if(pn==="SCRIPT"||pn==="STYLE"||pn==="TEXTAREA")continue;var v=n.nodeValue,o=v;if(v.indexOf("$")<0&&v.indexOf("Enrollment Fee")<0)continue;for(var i=0;i<P.length;i++){if(v.indexOf(P[i][0])>-1)v=v.split(P[i][0]).join(P[i][1]);}v=v.replace(/^(\s*)free registration \(through Dec 31\)(\s*)$/,"$1Free registration through Dec 31$2");if(v!==o)n.nodeValue=v;}}
 function go(){fix();try{new MutationObserver(function(){fix();}).observe(document.body,{childList:true,subtree:true,characterData:true});}catch(e){}}
-if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();})();</script></body></html>
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();})();</script><script id="arx-hero-video-js">
+/* Homepage-style hero video: muted autoplay, then the next clip when one ends (same three clips as the homepage). */
+(function(){var vids=["https://public-assets.content-platform.envatousercontent.com/49a13d21-a38b-441d-92d6-776a73b55231/2a03b73a-ce15-4418-8961-ebf6fdc3bd0f/49a13d21-a38b-441d-92d6-776a73b55231/preview_540p_crf22_higher_quality.mp4","https://public-assets.content-platform.envatousercontent.com/f3eb8ebb-a35a-47aa-9868-e2ee2fda639a/0a3e854d-474c-42ff-be51-bbf725196f40/f3eb8ebb-a35a-47aa-9868-e2ee2fda639a/preview_540p_crf22_higher_quality.mp4","https://public-assets.content-platform.envatousercontent.com/0247e28b-5313-40ed-9895-9bf26101fb65/0d7c8ac0-6283-4cff-9793-c8e1eb014d62/0247e28b-5313-40ed-9895-9bf26101fb65/preview_540p_crf22_higher_quality.mp4"],i=0;
+function setup(){var v=document.getElementById('arx-hero-video');if(!v||v.__arx)return !!v;v.__arx=1;v.muted=true;v.setAttribute('muted','');
+v.addEventListener('ended',function(){i=(i+1)%vids.length;v.src=vids[i];var p=v.play();if(p&&p.catch)p.catch(function(){});});
+var p=v.play();if(p&&p.catch)p.catch(function(){});return true;}
+if(!setup()){var n=0,t=setInterval(function(){if(setup()||++n>40)clearInterval(t);},250);}
+})();
+</script>
+</body></html>
