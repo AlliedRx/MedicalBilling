@@ -574,7 +574,7 @@
                             <div class="option-text">Refer the patient to schedule with any cardiologist outside network</div>
                         </label>
                     </div>
-                    <button class="btn" onclick="submitScenario(1, 'C')">Submit Response</button>
+                    <button class="btn" onclick="submitScenario(1, 'A')">Submit Response</button>
                     <div class="feedback-message" id="feedback-1"></div>
                 </div>
 
@@ -606,7 +606,7 @@
                             <div class="option-text">Leave diagnosis blank until MI is ruled in or out definitively</div>
                         </label>
                     </div>
-                    <button class="btn" onclick="submitScenario(2, 'A')">Submit Response</button>
+                    <button class="btn" onclick="submitScenario(2, 'C')">Submit Response</button>
                     <div class="feedback-message" id="feedback-2"></div>
                 </div>
 
@@ -638,7 +638,7 @@
                             <div class="option-text">Referrals are not needed, but the visit will be denied by the insurance</div>
                         </label>
                     </div>
-                    <button class="btn" onclick="submitScenario(3, 'D')">Submit Response</button>
+                    <button class="btn" onclick="submitScenario(3, 'A')">Submit Response</button>
                     <div class="feedback-message" id="feedback-3"></div>
                 </div>
 
@@ -732,7 +732,7 @@
                             </label>
                             <label class="quiz-option">
                                 <input type="radio" name="q4" value="B">
-                                <span class="quiz-option-text">B)  All plan types require referrals for any specialty care</span>
+                                <span class="quiz-option-text">B) All plan types require referrals for any specialty care</span>
                             </label>
                             <label class="quiz-option">
                                 <input type="radio" name="q4" value="C">
@@ -849,7 +849,7 @@
             } else {
                 setTimeout(function () {
                     document.querySelectorAll('.duty-card.placed.incorrect').forEach(function (clone) {
-                        var orig = document.querySelector('.duty-card:not(.placed)[data-correct="' + clone.dataset.original + '"]');
+                        var orig = Array.from(document.querySelectorAll('.duty-card:not(.placed)')).find(function (c) { return c.textContent === clone.textContent; });
                         if (orig) { orig.style.opacity = '1'; orig.draggable = true; }
                         clone.remove();
                     });
@@ -868,8 +868,8 @@
             const messages = {
                 1: {
                     A: "Correct! HMO plans require referrals from the PCP before specialist visits.",
-                    B: "Incorrect. HMO plans strictly require referrals and PCP coordination.",
-                    C: "Incorrect. Online verification is not sufficient; formal referral is required.",
+                    B: "Incorrect. Online verification is not sufficient; formal referral is required.",
+                    C: "Incorrect. HMO plans strictly require referrals and PCP coordination.",
                     D: "Incorrect. HMO plans have network restrictions; out-of-network isn't an option."
                 },
                 2: {
@@ -880,9 +880,9 @@
                 },
                 3: {
                     A: "Correct! PPO plans offer out-of-network flexibility with higher patient costs.",
-                    B: "Incorrect. PPO visits are allowed; they are not denied automatically.",
+                    B: "Incorrect. PPO plans don't require pre-authorization for out-of-network visits.",
                     C: "Incorrect. PPO plans do cover out-of-network care at higher cost-sharing.",
-                    D: "Incorrect. PPO plans don't require pre-authorization for out-of-network visits."
+                    D: "Incorrect. PPO visits are allowed; they are not denied automatically."
                 }
             };
 
@@ -912,9 +912,12 @@
 
         function submitQuiz() {
             let correct = 0;
+            document.querySelectorAll('.quiz-option').forEach(function (o) { o.classList.remove('correct', 'incorrect'); });
+            const missed = [];
 
             Object.keys(quizAnswers).forEach(question => {
                 const selected = document.querySelector(`input[name="${question}"]:checked`);
+                if (!selected || selected.value !== quizAnswers[question]) { missed.push(question.slice(1)); }
                 if (selected && selected.value === quizAnswers[question]) {
                     correct++;
                     selected.closest('.quiz-option').classList.add('correct');
@@ -942,10 +945,21 @@
             if (correct >= 4) {
                 document.getElementById('submit-quiz').disabled = true;
             } else {
-                document.querySelectorAll('.quiz-option').forEach(function (o) { o.classList.remove('correct', 'incorrect'); });
                 document.querySelectorAll('.quiz-option input').forEach(function (i) { i.disabled = false; });
                 document.getElementById('submit-quiz').textContent = 'Try Again';
             }
+
+            let note = document.getElementById('quiz-feedback');
+            if (!note) {
+                note = document.createElement('div');
+                note.id = 'quiz-feedback';
+                note.setAttribute('role', 'status');
+                document.getElementById('submit-quiz').insertAdjacentElement('afterend', note);
+            }
+            note.className = 'feedback-message show ' + (correct >= 4 ? 'correct' : 'incorrect');
+            note.textContent = `You got ${correct} of 5 right.`
+                + (missed.length ? ` Look again at question${missed.length > 1 ? 's' : ''} ${missed.join(', ')}.` : '')
+                + (correct >= 4 ? '' : ' You need 4 of 5 to finish. Change your answers and press Try Again.');
         }
 
         function updateActivityCount() {

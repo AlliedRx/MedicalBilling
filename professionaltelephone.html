@@ -860,7 +860,7 @@
                             <div class="option-text">Ask them to call back when they're calmer and less emotional.</div>
                         </label>
                     </div>
-                    <button class="btn" onclick="submitScenario(1, 'C')">Submit Response</button>
+                    <button class="btn" onclick="submitScenario(1, 'A')">Submit Response</button>
                     <div class="feedback-message" id="feedback-1"></div>
                 </div>
 
@@ -924,7 +924,7 @@
                             <div class="option-text">Use their voice to identify them and pull up their chart to save time.</div>
                         </label>
                     </div>
-                    <button class="btn" onclick="submitScenario(3, 'D')">Submit Response</button>
+                    <button class="btn" onclick="submitScenario(3, 'A')">Submit Response</button>
                     <div class="feedback-message" id="feedback-3"></div>
                 </div>
 
@@ -954,11 +954,11 @@
                             </label>
                             <label class="quiz-option">
                                 <input type="radio" name="q1" value="B">
-                                <span class="quiz-option-text">C)  Automatically place them on hold without asking</span>
+                                <span class="quiz-option-text">B) Automatically place them on hold without asking</span>
                             </label>
                             <label class="quiz-option">
                                 <input type="radio" name="q1" value="C">
-                                <span class="quiz-option-text">B)  Ask permission to place them on hold and provide estimated wait time</span>
+                                <span class="quiz-option-text">C) Ask permission to place them on hold and provide estimated wait time</span>
                             </label>
                             <label class="quiz-option">
                                 <input type="radio" name="q1" value="D">
@@ -976,7 +976,7 @@
                             </label>
                             <label class="quiz-option">
                                 <input type="radio" name="q2" value="B">
-                                <span class="quiz-option-text">D)  All of the above require patient verification first</span>
+                                <span class="quiz-option-text">B) Patient's current medications</span>
                             </label>
                             <label class="quiz-option">
                                 <input type="radio" name="q2" value="C">
@@ -984,7 +984,7 @@
                             </label>
                             <label class="quiz-option">
                                 <input type="radio" name="q2" value="D">
-                                <span class="quiz-option-text">B)  Patient's current medications</span>
+                                <span class="quiz-option-text">D) All of the above require patient verification first</span>
                             </label>
                         </div>
                     </div>
@@ -994,11 +994,11 @@
                         <div class="quiz-options">
                             <label class="quiz-option">
                                 <input type="radio" name="q3" value="A">
-                                <span class="quiz-option-text">B)  Caller's name, time, date, phone number, message, and your initials</span>
+                                <span class="quiz-option-text">A) Caller's name, time, date, phone number, message, and your initials</span>
                             </label>
                             <label class="quiz-option">
                                 <input type="radio" name="q3" value="B">
-                                <span class="quiz-option-text">A)  Only the caller's name is necessary</span>
+                                <span class="quiz-option-text">B) Only the caller's name is necessary</span>
                             </label>
                             <label class="quiz-option">
                                 <input type="radio" name="q3" value="C">
@@ -1020,7 +1020,7 @@
                             </label>
                             <label class="quiz-option">
                                 <input type="radio" name="q4" value="B">
-                                <span class="quiz-option-text">B)  Identify the office name, your name, and offer assistance professionally</span>
+                                <span class="quiz-option-text">B) Identify the office name, your name, and offer assistance professionally</span>
                             </label>
                             <label class="quiz-option">
                                 <input type="radio" name="q4" value="C">
@@ -1042,11 +1042,11 @@
                             </label>
                             <label class="quiz-option">
                                 <input type="radio" name="q5" value="B">
-                                <span class="quiz-option-text">C)  Politely decline and suggest they have the patient contact the office</span>
+                                <span class="quiz-option-text">B) Politely decline and suggest they have the patient contact the office</span>
                             </label>
                             <label class="quiz-option">
                                 <input type="radio" name="q5" value="C">
-                                <span class="quiz-option-text">B)  Ask if they're family and share if they say yes</span>
+                                <span class="quiz-option-text">C) Ask if they're family and share if they say yes</span>
                             </label>
                             <label class="quiz-option">
                                 <input type="radio" name="q5" value="D">
@@ -1067,7 +1067,7 @@
     </main>
 
     <script>
-        const quizAnswers = { q1: 'C', q2: 'D', q3: 'A', q4: 'B', q5: 'C' };
+        const quizAnswers = { q1: 'C', q2: 'D', q3: 'A', q4: 'B', q5: 'B' };
         let activitiesCompleted = 0, totalAccuracy = 0, startTime = Date.now(), draggedCard = null;
 
         setInterval(() => {
@@ -1136,7 +1136,7 @@
             } else {
                 setTimeout(function () {
                     document.querySelectorAll('.duty-card.placed.incorrect').forEach(function (clone) {
-                        var orig = document.querySelector('.duty-card:not(.placed)[data-correct="' + clone.dataset.original + '"]');
+                        var orig = Array.from(document.querySelectorAll('.duty-card:not(.placed)')).find(function (c) { return c.textContent === clone.textContent; });
                         if (orig) { orig.style.opacity = '1'; orig.draggable = true; }
                         clone.remove();
                     });
@@ -1151,9 +1151,9 @@
             const selectedAnswer = selected.value;
             const isCorrect = selectedAnswer === correctAnswer;
             const messages = {
-                1: { A: "Correct! Empathy and problem-solving build patient trust and resolve issues.", B: "Incorrect. Defending the office frustrates the patient further.", C: "Incorrect. Escalation should be reserved for unresolvable situations.", D: "Incorrect. You should help them now while they're calling." },
-                2: { B: "Correct! Document all details and set expectations for physician callback.", A: "Incorrect. You should help document the request with the office.", C: "Incorrect. Only physicians can authorize prescription refills.", D: "Incorrect. You should not practice medicine; that's the physician's role." },
-                3: { A: "Correct! HIPAA requires verification of identity before discussing patient information.", B: "Incorrect. Voice recognition alone is not adequate HIPAA verification.", C: "Incorrect. You must verify identity even with familiar voices.", D: "Incorrect. You need their name first to verify their identity." }
+                1: { A: "Correct! Empathy and problem-solving build patient trust and resolve issues.", B: "Incorrect. Escalation should be reserved for unresolvable situations.", C: "Incorrect. Defending the office frustrates the patient further.", D: "Incorrect. You should help them now while they're calling." },
+                2: { B: "Incorrect. You should help document the request with the office.", A: "Correct! Document all details and set expectations for physician callback.", C: "Incorrect. Only physicians can authorize prescription refills.", D: "Incorrect. You should not practice medicine; that's the physician's role." },
+                3: { A: "Correct! HIPAA requires verification of identity before discussing patient information.", B: "Incorrect. You need their name first to verify their identity.", C: "Incorrect. You must verify identity even with familiar voices.", D: "Incorrect. Voice recognition alone is not adequate HIPAA verification." }
             };
             feedback.textContent = messages[scenarioNum][selectedAnswer];
             feedback.classList.add('show', isCorrect ? 'correct' : 'incorrect');
@@ -1174,8 +1174,11 @@
 
         function submitQuiz() {
             let correct = 0;
+            document.querySelectorAll('.quiz-option').forEach(function (o) { o.classList.remove('correct', 'incorrect'); });
+            const missed = [];
             Object.keys(quizAnswers).forEach(question => {
                 const selected = document.querySelector(`input[name="${question}"]:checked`);
+                if (!selected || selected.value !== quizAnswers[question]) { missed.push(question.slice(1)); }
                 if (selected && selected.value === quizAnswers[question]) { correct++; selected.closest('.quiz-option').classList.add('correct'); }
                 else if (selected) { selected.closest('.quiz-option').classList.add('incorrect'); }
                 if (selected) { selected.disabled = true; }
@@ -1195,10 +1198,21 @@
             if (correct >= 4) {
                 document.getElementById('submit-quiz').disabled = true;
             } else {
-                document.querySelectorAll('.quiz-option').forEach(function (o) { o.classList.remove('correct', 'incorrect'); });
                 document.querySelectorAll('.quiz-option input').forEach(function (i) { i.disabled = false; });
                 document.getElementById('submit-quiz').textContent = 'Try Again';
             }
+
+            let note = document.getElementById('quiz-feedback');
+            if (!note) {
+                note = document.createElement('div');
+                note.id = 'quiz-feedback';
+                note.setAttribute('role', 'status');
+                document.getElementById('submit-quiz').insertAdjacentElement('afterend', note);
+            }
+            note.className = 'feedback-message show ' + (correct >= 4 ? 'correct' : 'incorrect');
+            note.textContent = `You got ${correct} of 5 right.`
+                + (missed.length ? ` Look again at question${missed.length > 1 ? 's' : ''} ${missed.join(', ')}.` : '')
+                + (correct >= 4 ? '' : ' You need 4 of 5 to finish. Change your answers and press Try Again.');
         }
 
         function updateActivityCount() { document.getElementById('activities-completed').textContent = activitiesCompleted; }

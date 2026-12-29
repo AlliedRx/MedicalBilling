@@ -926,7 +926,7 @@
                             <div class="option-text">Ignore the comment and continue your duties; appearance doesn't affect your competence.</div>
                         </label>
                     </div>
-                    <button class="btn" onclick="submitScenario(1, 'A')">Submit Response</button>
+                    <button class="btn" onclick="submitScenario(1, 'B')">Submit Response</button>
                     <div class="feedback-message" id="feedback-1"></div>
                 </div>
 
@@ -960,7 +960,7 @@
                             <div class="option-text">Tell your colleague to ask the patient directly and stay out of it.</div>
                         </label>
                     </div>
-                    <button class="btn" onclick="submitScenario(2, 'C')">Submit Response</button>
+                    <button class="btn" onclick="submitScenario(2, 'B')">Submit Response</button>
                     <div class="feedback-message" id="feedback-2"></div>
                 </div>
 
@@ -1245,7 +1245,7 @@
             } else {
                 setTimeout(function () {
                     document.querySelectorAll('.duty-card.placed.incorrect').forEach(function (clone) {
-                        var orig = document.querySelector('.duty-card:not(.placed)[data-correct="' + clone.dataset.original + '"]');
+                        var orig = Array.from(document.querySelectorAll('.duty-card:not(.placed)')).find(function (c) { return c.textContent === clone.textContent; });
                         if (orig) { orig.style.opacity = '1'; orig.draggable = true; }
                         clone.remove();
                     });
@@ -1263,15 +1263,15 @@
 
             const messages = {
                 1: {
-                    B: "Incorrect. Uniforms establish professional credibility and trust.",
-                    A: "Correct! Professional appearance builds patient trust and credibility.",
+                    B: "Correct! Professional appearance builds patient trust and credibility.",
+                    A: "Incorrect. Uniforms establish professional credibility and trust.",
                     C: "Incorrect. You should address this personally, not deflect.",
                     D: "Incorrect. Professional presentation matters in healthcare settings."
                 },
                 2: {
-                    B: "Incorrect. Any patient information shared without consent violates confidentiality.",
+                    B: "Correct! Patient confidentiality applies in all circumstances, including with friends.",
                     A: "Incorrect. Personal relationships don't override HIPAA requirements.",
-                    C: "Correct! Patient confidentiality applies in all circumstances, including with friends.",
+                    C: "Incorrect. Any patient information shared without consent violates confidentiality.",
                     D: "Incorrect. You have a responsibility to protect patient information."
                 },
                 3: {
@@ -1311,9 +1311,12 @@
 
         function submitQuiz() {
             let correct = 0;
+            document.querySelectorAll('.quiz-option').forEach(function (o) { o.classList.remove('correct', 'incorrect'); });
+            const missed = [];
 
             Object.keys(quizAnswers).forEach(question => {
                 const selected = document.querySelector(`input[name="${question}"]:checked`);
+                if (!selected || selected.value !== quizAnswers[question]) { missed.push(question.slice(1)); }
                 if (selected && selected.value === quizAnswers[question]) {
                     correct++;
                     selected.closest('.quiz-option').classList.add('correct');
@@ -1343,10 +1346,21 @@
             if (correct >= 4) {
                 document.getElementById('submit-quiz').disabled = true;
             } else {
-                document.querySelectorAll('.quiz-option').forEach(function (o) { o.classList.remove('correct', 'incorrect'); });
                 document.querySelectorAll('.quiz-option input').forEach(function (i) { i.disabled = false; });
                 document.getElementById('submit-quiz').textContent = 'Try Again';
             }
+
+            let note = document.getElementById('quiz-feedback');
+            if (!note) {
+                note = document.createElement('div');
+                note.id = 'quiz-feedback';
+                note.setAttribute('role', 'status');
+                document.getElementById('submit-quiz').insertAdjacentElement('afterend', note);
+            }
+            note.className = 'feedback-message show ' + (correct >= 4 ? 'correct' : 'incorrect');
+            note.textContent = `You got ${correct} of 5 right.`
+                + (missed.length ? ` Look again at question${missed.length > 1 ? 's' : ''} ${missed.join(', ')}.` : '')
+                + (correct >= 4 ? '' : ' You need 4 of 5 to finish. Change your answers and press Try Again.');
         }
 
         function updateActivityCount() {
