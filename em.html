@@ -191,7 +191,7 @@
                     <div class="duty-card" draggable="true" data-correct="new">99202 Straightforward</div>
                     <div class="duty-card" draggable="true" data-correct="new">99203 Low Complexity</div>
                     <div class="duty-card" draggable="true" data-correct="new">99204 Moderate Complexity</div>
-                    <div class="duty-card" draggable="true" data-correct="established">99205 High Complexity</div>
+                    <div class="duty-card" draggable="true" data-correct="new">99205 High Complexity</div>
                     <div class="duty-card" draggable="true" data-correct="established">99211 Minimal Complexity</div>
                     <div class="duty-card" draggable="true" data-correct="established">99215 High Complexity</div>
                 </div>
@@ -223,11 +223,11 @@
                         <div class="scenario-content">A new patient comes in with a straightforward chief complaint of mild headache. History taking is brief, exam is focused, and MDM is straightforward with no significant workup. What is the appropriate code?</div></div>
                     <div class="options-container">
                         <label class="option-label" data-scenario="1" data-answer="A"><input type="radio" name="scenario1" class="option-radio" value="A"><div class="option-text">99201 (Straightforward new patient)</div></label>
-                        <label class="option-label" data-scenario="1" data-answer="B"><input type="radio" name="scenario1" class="option-radio" value="B"><div class="option-text">99202 (Low-complexity new patient)</div></label>
-                        <label class="option-label" data-scenario="1" data-answer="C"><input type="radio" name="scenario1" class="option-radio" value="C"><div class="option-text">99203 (Low-complexity established patient)</div></label>
+                        <label class="option-label" data-scenario="1" data-answer="B"><input type="radio" name="scenario1" class="option-radio" value="B"><div class="option-text">99202 (Straightforward new patient)</div></label>
+                        <label class="option-label" data-scenario="1" data-answer="C"><input type="radio" name="scenario1" class="option-radio" value="C"><div class="option-text">99213 (Low-complexity established patient)</div></label>
                         <label class="option-label" data-scenario="1" data-answer="D"><input type="radio" name="scenario1" class="option-radio" value="D"><div class="option-text">99204 (Moderate-complexity new patient)</div></label>
                     </div>
-                    <button class="btn" onclick="submitScenario(1, 'C')">Submit Response</button>
+                    <button class="btn" onclick="submitScenario(1, 'B')">Submit Response</button>
                     <div class="feedback-message" id="feedback-1"></div>
                 </div>
 
@@ -237,10 +237,10 @@
                     <div class="options-container">
                         <label class="option-label" data-scenario="2" data-answer="A"><input type="radio" name="scenario2" class="option-radio" value="A"><div class="option-text">99211 (Minimal established patient)</div></label>
                         <label class="option-label" data-scenario="2" data-answer="B"><input type="radio" name="scenario2" class="option-radio" value="B"><div class="option-text">99214 (Moderate-complexity established patient)</div></label>
-                        <label class="option-label" data-scenario="2" data-answer="C"><div class="option-text">99215 (High-complexity established patient)</div></label>
+                        <label class="option-label" data-scenario="2" data-answer="C"><input type="radio" name="scenario2" class="option-radio" value="C"><div class="option-text">99215 (High-complexity established patient)</div></label>
                         <label class="option-label" data-scenario="2" data-answer="D"><input type="radio" name="scenario2" class="option-radio" value="D"><div class="option-text">99205 (High-complexity new patient)</div></label>
                     </div>
-                    <button class="btn" onclick="submitScenario(2, 'A')">Submit Response</button>
+                    <button class="btn" onclick="submitScenario(2, 'C')">Submit Response</button>
                     <div class="feedback-message" id="feedback-2"></div>
                 </div>
 
@@ -249,11 +249,11 @@
                         <div class="scenario-content">An established patient with stable chronic conditions comes in. History and exam are straightforward, and management is continued on current medications with no changes. What is the appropriate code?</div></div>
                     <div class="options-container">
                         <label class="option-label" data-scenario="3" data-answer="A"><input type="radio" name="scenario3" class="option-radio" value="A"><div class="option-text">99211 (Minimal/brief established patient visit)</div></label>
-                        <label class="option-label" data-scenario="3" data-answer="B"><input type="radio" name="scenario3" class="option-radio" value="B"><div class="option-text">99212 (Low-complexity established patient)</div></label>
+                        <label class="option-label" data-scenario="3" data-answer="B"><input type="radio" name="scenario3" class="option-radio" value="B"><div class="option-text">99212 (Straightforward established patient)</div></label>
                         <label class="option-label" data-scenario="3" data-answer="C"><input type="radio" name="scenario3" class="option-radio" value="C"><div class="option-text">99214 (Moderate-complexity established patient)</div></label>
                         <label class="option-label" data-scenario="3" data-answer="D"><input type="radio" name="scenario3" class="option-radio" value="D"><div class="option-text">99215 (High-complexity established patient)</div></label>
                     </div>
-                    <button class="btn" onclick="submitScenario(3, 'D')">Submit Response</button>
+                    <button class="btn" onclick="submitScenario(3, 'B')">Submit Response</button>
                     <div class="feedback-message" id="feedback-3"></div>
                 </div>
 
@@ -367,7 +367,7 @@
             } else {
                 setTimeout(function () {
                     document.querySelectorAll('.duty-card.placed.incorrect').forEach(function (clone) {
-                        var orig = document.querySelector('.duty-card:not(.placed)[data-correct="' + clone.dataset.original + '"]');
+                        var orig = Array.from(document.querySelectorAll('.duty-card:not(.placed)')).find(function (c) { return c.textContent === clone.textContent; });
                         if (orig) { orig.style.opacity = '1'; orig.draggable = true; }
                         clone.remove();
                     });
@@ -381,9 +381,9 @@
             const selectedAnswer = selected.value;
             const isCorrect = selectedAnswer === correctAnswer;
             const messages = {
-                1: { A: "Correct! New patient with straightforward MDM codes 99201 or 99202.", B: "Incorrect. 99202 is appropriate for low complexity, not straightforward.", C: "Incorrect. This is a new patient, not established.", D: "Incorrect. MDM is straightforward, not moderate." },
+                1: { A: "Incorrect. Code 99201 was deleted in 2021. A straightforward new patient visit now codes 99202.", B: "Correct! New patient with straightforward MDM codes 99202.", C: "Incorrect. This is a new patient, not established.", D: "Incorrect. MDM is straightforward, not moderate." },
                 2: { C: "Correct! High complexity established patient with extensive workup codes 99215.", A: "Incorrect. Minimal complexity is 99211, not high.", B: "Incorrect. Moderate complexity is 99214, not high.", D: "Incorrect. This is an established patient, 99205 is new patient." },
-                3: { B: "Correct! Low complexity established patient follow-up codes 99212.", A: "Incorrect. Minimal is 99211 with no/limited exam.", C: "Incorrect. Moderate is 99214.", D: "Incorrect. High complexity is 99215." }
+                3: { B: "Correct! Straightforward established patient follow-up codes 99212.", A: "Incorrect. Minimal is 99211 with no/limited exam.", C: "Incorrect. Moderate is 99214.", D: "Incorrect. High complexity is 99215." }
             };
             feedback.textContent = messages[scenarioNum][selectedAnswer];
             feedback.classList.add('show', isCorrect ? 'correct' : 'incorrect');
@@ -401,8 +401,11 @@
         }
         function submitQuiz() {
             let correct = 0;
+            document.querySelectorAll('.quiz-option').forEach(function (o) { o.classList.remove('correct', 'incorrect'); });
+            const missed = [];
             Object.keys(quizAnswers).forEach(question => {
                 const selected = document.querySelector(`input[name="${question}"]:checked`);
+                if (!selected || selected.value !== quizAnswers[question]) { missed.push(question.slice(1)); }
                 if (selected && selected.value === quizAnswers[question]) { correct++; selected.closest('.quiz-option').classList.add('correct'); } else if (selected) { selected.closest('.quiz-option').classList.add('incorrect'); }
                 if (selected) { selected.disabled = true; }
             });
@@ -419,10 +422,21 @@
             if (correct >= 4) {
                 document.getElementById('submit-quiz').disabled = true;
             } else {
-                document.querySelectorAll('.quiz-option').forEach(function (o) { o.classList.remove('correct', 'incorrect'); });
                 document.querySelectorAll('.quiz-option input').forEach(function (i) { i.disabled = false; });
                 document.getElementById('submit-quiz').textContent = 'Try Again';
             }
+
+            let note = document.getElementById('quiz-feedback');
+            if (!note) {
+                note = document.createElement('div');
+                note.id = 'quiz-feedback';
+                note.setAttribute('role', 'status');
+                document.getElementById('submit-quiz').insertAdjacentElement('afterend', note);
+            }
+            note.className = 'feedback-message show ' + (correct >= 4 ? 'correct' : 'incorrect');
+            note.textContent = `You got ${correct} of 5 right.`
+                + (missed.length ? ` Look again at question${missed.length > 1 ? 's' : ''} ${missed.join(', ')}.` : '')
+                + (correct >= 4 ? '' : ' You need 4 of 5 to finish. Change your answers and press Try Again.');
         }
         function updateActivityCount() { document.getElementById('activities-completed').textContent = activitiesCompleted; }
         function updateProgressTracker(step) {

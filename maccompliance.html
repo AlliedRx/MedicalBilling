@@ -860,7 +860,7 @@
                             <div class="option-text">Acceptable when the patient has multiple complaints.</div>
                         </label>
                     </div>
-                    <button class="btn" onclick="submitScenario(1, 'A')">Submit Response</button>
+                    <button class="btn" onclick="submitScenario(1, 'C')">Submit Response</button>
                     <div class="feedback-message" id="feedback-1"></div>
                 </div>
 
@@ -950,11 +950,11 @@
                         <div class="quiz-options">
                             <label class="quiz-option">
                                 <input type="radio" name="q1" value="A">
-                                <span class="quiz-option-text">B)  Fraud is intentional deception; abuse is unintentional misuse</span>
+                                <span class="quiz-option-text">A) Fraud is intentional deception; abuse is unintentional misuse</span>
                             </label>
                             <label class="quiz-option">
                                 <input type="radio" name="q1" value="B">
-                                <span class="quiz-option-text">A)  There is no difference; the terms are interchangeable</span>
+                                <span class="quiz-option-text">B) There is no difference; the terms are interchangeable</span>
                             </label>
                             <label class="quiz-option">
                                 <input type="radio" name="q1" value="C">
@@ -976,11 +976,11 @@
                             </label>
                             <label class="quiz-option">
                                 <input type="radio" name="q2" value="B">
-                                <span class="quiz-option-text">C)  Billing for services not documented in the patient's chart</span>
+                                <span class="quiz-option-text">B) Billing for services not documented in the patient's chart</span>
                             </label>
                             <label class="quiz-option">
                                 <input type="radio" name="q2" value="C">
-                                <span class="quiz-option-text">B)  Pressure from management to bill higher codes without clinical justification</span>
+                                <span class="quiz-option-text">C) Pressure from management to bill higher codes without clinical justification</span>
                             </label>
                             <label class="quiz-option">
                                 <input type="radio" name="q2" value="D">
@@ -998,7 +998,7 @@
                             </label>
                             <label class="quiz-option">
                                 <input type="radio" name="q3" value="B">
-                                <span class="quiz-option-text">D)  To limit patient access to medical services</span>
+                                <span class="quiz-option-text">B) To limit patient access to medical services</span>
                             </label>
                             <label class="quiz-option">
                                 <input type="radio" name="q3" value="C">
@@ -1006,7 +1006,7 @@
                             </label>
                             <label class="quiz-option">
                                 <input type="radio" name="q3" value="D">
-                                <span class="quiz-option-text">B)  To identify, prevent, and report fraudulent and abusive billing practices</span>
+                                <span class="quiz-option-text">D) To identify, prevent, and report fraudulent and abusive billing practices</span>
                             </label>
                         </div>
                     </div>
@@ -1020,7 +1020,7 @@
                             </label>
                             <label class="quiz-option">
                                 <input type="radio" name="q4" value="B">
-                                <span class="quiz-option-text">B)  Report it through the facility's compliance hotline or appropriate channels</span>
+                                <span class="quiz-option-text">B) Report it through the facility's compliance hotline or appropriate channels</span>
                             </label>
                             <label class="quiz-option">
                                 <input type="radio" name="q4" value="C">
@@ -1038,11 +1038,11 @@
                         <div class="quiz-options">
                             <label class="quiz-option">
                                 <input type="radio" name="q5" value="A">
-                                <span class="quiz-option-text">B)  Medicare Integrity Act</span>
+                                <span class="quiz-option-text">A) Medicare Integrity Act</span>
                             </label>
                             <label class="quiz-option">
                                 <input type="radio" name="q5" value="B">
-                                <span class="quiz-option-text">A)  False Claims Act</span>
+                                <span class="quiz-option-text">B) False Claims Act</span>
                             </label>
                             <label class="quiz-option">
                                 <input type="radio" name="q5" value="C">
@@ -1067,7 +1067,7 @@
     </main>
 
     <script>
-        const quizAnswers = { q1: 'A', q2: 'C', q3: 'D', q4: 'B', q5: 'A' };
+        const quizAnswers = { q1: 'A', q2: 'D', q3: 'D', q4: 'B', q5: 'B' };
         let activitiesCompleted = 0, totalAccuracy = 0, startTime = Date.now(), draggedCard = null;
 
         setInterval(() => {
@@ -1136,7 +1136,7 @@
             } else {
                 setTimeout(function () {
                     document.querySelectorAll('.duty-card.placed.incorrect').forEach(function (clone) {
-                        var orig = document.querySelector('.duty-card:not(.placed)[data-correct="' + clone.dataset.original + '"]');
+                        var orig = Array.from(document.querySelectorAll('.duty-card:not(.placed)')).find(function (c) { return c.textContent === clone.textContent; });
                         if (orig) { orig.style.opacity = '1'; orig.draggable = true; }
                         clone.remove();
                     });
@@ -1151,9 +1151,9 @@
             const selectedAnswer = selected.value;
             const isCorrect = selectedAnswer === correctAnswer;
             const messages = {
-                1: { C: "Correct! Upcoding is fraud—intentionally billing higher codes to obtain more reimbursement.", A: "Incorrect. Upcoding is fraudulent and illegal.", B: "Incorrect. This is fraud, not a mistake; it requires intentional misrepresentation.", D: "Incorrect. Multiple complaints don't justify billing higher codes than documented." },
-                2: { B: "Correct! This is abuse—unintentional billing errors from improper practices, without fraudulent intent.", A: "Incorrect. Unnecessary tests are not good medicine and violate billing standards.", C: "Incorrect. Genuine belief without intent makes this abuse, not fraud.", D: "Incorrect. Clinical indication, not patient benefit alone, determines appropriate billing." },
-                3: { B: "Correct! Verification and documentation review are essential compliance practices.", A: "Incorrect. This oversight is critical for preventing fraud and abuse.", C: "Incorrect. Verification is necessary to ensure proper, compliant billing.", D: "Incorrect. Billing specialists must verify codes match clinical documentation." }
+                1: { C: "Correct! Upcoding is fraud—intentionally billing higher codes to obtain more reimbursement.", A: "Incorrect. This is fraud, not a mistake; it requires intentional misrepresentation.", B: "Incorrect. Upcoding is fraudulent and illegal.", D: "Incorrect. Multiple complaints don't justify billing higher codes than documented." },
+                2: { B: "Incorrect. Clinical indication, not patient benefit alone, determines appropriate billing.", A: "Incorrect. Unnecessary tests are not good medicine and violate billing standards.", C: "Incorrect. Genuine belief without intent makes this abuse, not fraud.", D: "Correct! This is abuse—unintentional billing errors from improper practices, without fraudulent intent." },
+                3: { B: "Incorrect. Verification is necessary to ensure proper, compliant billing.", A: "Incorrect. This oversight is critical for preventing fraud and abuse.", C: "Correct! Verification and documentation review are essential compliance practices.", D: "Incorrect. Billing specialists must verify codes match clinical documentation." }
             };
             feedback.textContent = messages[scenarioNum][selectedAnswer];
             feedback.classList.add('show', isCorrect ? 'correct' : 'incorrect');
@@ -1174,8 +1174,11 @@
 
         function submitQuiz() {
             let correct = 0;
+            document.querySelectorAll('.quiz-option').forEach(function (o) { o.classList.remove('correct', 'incorrect'); });
+            const missed = [];
             Object.keys(quizAnswers).forEach(question => {
                 const selected = document.querySelector(`input[name="${question}"]:checked`);
+                if (!selected || selected.value !== quizAnswers[question]) { missed.push(question.slice(1)); }
                 if (selected && selected.value === quizAnswers[question]) { correct++; selected.closest('.quiz-option').classList.add('correct'); }
                 else if (selected) { selected.closest('.quiz-option').classList.add('incorrect'); }
                 if (selected) { selected.disabled = true; }
@@ -1195,10 +1198,21 @@
             if (correct >= 4) {
                 document.getElementById('submit-quiz').disabled = true;
             } else {
-                document.querySelectorAll('.quiz-option').forEach(function (o) { o.classList.remove('correct', 'incorrect'); });
                 document.querySelectorAll('.quiz-option input').forEach(function (i) { i.disabled = false; });
                 document.getElementById('submit-quiz').textContent = 'Try Again';
             }
+
+            let note = document.getElementById('quiz-feedback');
+            if (!note) {
+                note = document.createElement('div');
+                note.id = 'quiz-feedback';
+                note.setAttribute('role', 'status');
+                document.getElementById('submit-quiz').insertAdjacentElement('afterend', note);
+            }
+            note.className = 'feedback-message show ' + (correct >= 4 ? 'correct' : 'incorrect');
+            note.textContent = `You got ${correct} of 5 right.`
+                + (missed.length ? ` Look again at question${missed.length > 1 ? 's' : ''} ${missed.join(', ')}.` : '')
+                + (correct >= 4 ? '' : ' You need 4 of 5 to finish. Change your answers and press Try Again.');
         }
 
         function updateActivityCount() { document.getElementById('activities-completed').textContent = activitiesCompleted; }

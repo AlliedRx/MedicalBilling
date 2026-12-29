@@ -237,6 +237,22 @@
                         <div class="dropzone-title">Credit (Right)</div>
                         <div class="dropzone-content"></div>
                     </div>
+                    <div class="dropzone" data-category="ar">
+                        <div class="dropzone-title">Money patients and insurers owe the practice</div>
+                        <div class="dropzone-content"></div>
+                    </div>
+                    <div class="dropzone" data-category="ap">
+                        <div class="dropzone-title">Money the practice owes to others</div>
+                        <div class="dropzone-content"></div>
+                    </div>
+                    <div class="dropzone" data-category="ledger">
+                        <div class="dropzone-title">Record of all charges and payments</div>
+                        <div class="dropzone-content"></div>
+                    </div>
+                    <div class="dropzone" data-category="collection">
+                        <div class="dropzone-title">Following up on past-due accounts</div>
+                        <div class="dropzone-content"></div>
+                    </div>
                 </div>
 
                 <button class="btn" onclick="checkDragDrop()">Check Answers</button>
@@ -390,8 +406,9 @@
 
     <script>
         let startTime = Date.now();
-        const correctAnswers = { q1: 'b', q2: 'a', q3: 'c', q4: 'd', q5: 'b' };
-        const scenarioAnswers = { 1: 'd', 2: 'a', 3: 'b' };
+        const correctAnswers = { q1: 'b', q2: 'b', q3: 'c', q4: 'b', q5: 'b' };
+        const scenarioAnswers = { 1: 'b', 2: 'b', 3: 'b' };
+        const doneActivities = new Set(), doneScenarios = new Set();
         let activitiesCompleted = 0, totalAttempts = 0, correctAttempts = 0;
 
         let draggedElement = null;
@@ -425,10 +442,11 @@
                 const parent = card.parentElement;
                 const category = parent.closest('.dropzone')?.dataset.category;
                 const correctCategory = card.dataset.correct;
+                card.classList.remove('placed', 'incorrect');
                 if (category === correctCategory) {
                     card.classList.add('placed');
-                } else if (category) {
-                    card.classList.add('incorrect');
+                } else {
+                    if (category) card.classList.add('incorrect');
                     allCorrect = false;
                 }
             });
@@ -437,10 +455,10 @@
             if (allCorrect && correct) {
                 feedback.className = 'feedback-message show correct';
                 feedback.innerHTML = '✓ Correct! All terms properly matched.';
-                activitiesCompleted++; correctAttempts++;
+                doneActivities.add(1); correctAttempts++;
             } else {
                 feedback.className = 'feedback-message show incorrect';
-                feedback.innerHTML = '✗ Some items are incorrectly matched. Try again!';
+                feedback.innerHTML = '✗ Some items are missing or in the wrong box. Try again!';
             }
             totalAttempts++;
             updateProgress();
@@ -450,11 +468,14 @@
             const correct = scenarioAnswers[scenario] === answer;
             const feedback = document.getElementById(`feedback${scenario}`);
             const label = event.target.closest('.option-label');
+            label.parentElement.querySelectorAll('.option-label').forEach(o => o.classList.remove('selected', 'incorrect'));
 
             if (correct) {
                 label.classList.add('selected');
                 feedback.className = 'feedback-message show correct';
                 feedback.innerHTML = '✓ Correct! This is the compliant and ethical response.';
+                doneScenarios.add(scenario);
+                if (doneScenarios.size === 3) doneActivities.add(2);
                 correctAttempts++;
             } else {
                 label.classList.add('incorrect');
@@ -472,6 +493,7 @@
 
         function scoreQuiz() {
             let correct = 0;
+            document.querySelectorAll('.quiz-option').forEach(o => o.classList.remove('correct', 'incorrect'));
             document.querySelectorAll('.quiz-question').forEach((q, i) => {
                 const selected = q.querySelector('input[type="radio"]:checked');
                 if (selected && correctAnswers[`q${i + 1}`] === selected.value) {
@@ -486,11 +508,12 @@
             const scoreDiv = document.getElementById('quizScore');
             scoreDiv.style.display = 'block';
             scoreDiv.innerHTML = `<strong>Your Score: ${score}%</strong> (${correct}/5 correct)`;
-            activitiesCompleted++; correctAttempts += correct; totalAttempts += 5;
+            doneActivities.add(3); correctAttempts += correct; totalAttempts += 5;
             updateProgress();
         }
 
         function updateProgress() {
+            activitiesCompleted = doneActivities.size;
             document.getElementById('activities-completed').textContent = activitiesCompleted;
             const accuracy = totalAttempts > 0 ? Math.round((correctAttempts / totalAttempts) * 100) : 0;
             document.getElementById('accuracy-rate').textContent = accuracy + '%';

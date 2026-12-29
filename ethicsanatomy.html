@@ -940,7 +940,7 @@
                             <div class="option-text">Tell them they're being foolish and must take their medications as prescribed.</div>
                         </label>
                     </div>
-                    <button class="btn" onclick="submitScenario(1, 'D')">Submit Response</button>
+                    <button class="btn" onclick="submitScenario(1, 'B')">Submit Response</button>
                     <div class="feedback-message" id="feedback-1"></div>
                 </div>
 
@@ -1038,7 +1038,7 @@
                             </label>
                             <label class="quiz-option">
                                 <input type="radio" name="q1" value="B">
-                                <span class="quiz-option-text">D) Fidelity</span>
+                                <span class="quiz-option-text">B) Fidelity</span>
                             </label>
                             <label class="quiz-option">
                                 <input type="radio" name="q1" value="C">
@@ -1046,7 +1046,7 @@
                             </label>
                             <label class="quiz-option">
                                 <input type="radio" name="q1" value="D">
-                                <span class="quiz-option-text">B) Nonmaleficence</span>
+                                <span class="quiz-option-text">D) Nonmaleficence</span>
                             </label>
                         </div>
                     </div>
@@ -1082,11 +1082,11 @@
                             </label>
                             <label class="quiz-option">
                                 <input type="radio" name="q3" value="B">
-                                <span class="quiz-option-text">C) Lying flat on the back</span>
+                                <span class="quiz-option-text">B) Lying flat on the back</span>
                             </label>
                             <label class="quiz-option">
                                 <input type="radio" name="q3" value="C">
-                                <span class="quiz-option-text">B) Standing upright, facing forward, palms facing forward (supine)</span>
+                                <span class="quiz-option-text">C) Standing upright, facing forward, palms facing forward (supinated)</span>
                             </label>
                             <label class="quiz-option">
                                 <input type="radio" name="q3" value="D">
@@ -1100,11 +1100,11 @@
                         <div class="quiz-options">
                             <label class="quiz-option">
                                 <input type="radio" name="q4" value="A">
-                                <span class="quiz-option-text">B) Medial</span>
+                                <span class="quiz-option-text">A) Medial</span>
                             </label>
                             <label class="quiz-option">
                                 <input type="radio" name="q4" value="B">
-                                <span class="quiz-option-text">A) Distal</span>
+                                <span class="quiz-option-text">B) Distal</span>
                             </label>
                             <label class="quiz-option">
                                 <input type="radio" name="q4" value="C">
@@ -1126,7 +1126,7 @@
                             </label>
                             <label class="quiz-option">
                                 <input type="radio" name="q5" value="B">
-                                <span class="quiz-option-text">D) Superficial</span>
+                                <span class="quiz-option-text">B) Superficial</span>
                             </label>
                             <label class="quiz-option">
                                 <input type="radio" name="q5" value="C">
@@ -1134,7 +1134,7 @@
                             </label>
                             <label class="quiz-option">
                                 <input type="radio" name="q5" value="D">
-                                <span class="quiz-option-text">B) Ipsilateral</span>
+                                <span class="quiz-option-text">D) Ipsilateral</span>
                             </label>
                         </div>
                     </div>
@@ -1154,9 +1154,9 @@
         // Quiz answer key
         const quizAnswers = {
             q1: 'D', 
-            q2: 'B', 
+            q2: 'A', 
             q3: 'C', 
-            q4: 'A', 
+            q4: 'C', 
             q5: 'D'
         };
 
@@ -1257,7 +1257,7 @@
             } else {
                 setTimeout(function () {
                     document.querySelectorAll('.duty-card.placed.incorrect').forEach(function (clone) {
-                        var orig = document.querySelector('.duty-card:not(.placed)[data-correct="' + clone.dataset.original + '"]');
+                        var orig = Array.from(document.querySelectorAll('.duty-card:not(.placed)')).find(function (c) { return c.textContent === clone.textContent; });
                         if (orig) { orig.style.opacity = '1'; orig.draggable = true; }
                         clone.remove();
                     });
@@ -1275,10 +1275,10 @@
 
             const messages = {
                 1: {
-                    B: "Incorrect. Judgmental responses violate respect for autonomy and harm therapeutic relationships.",
+                    B: "Correct! This approach respects autonomy while fulfilling your ethical obligation to beneficence by ensuring the physician has necessary information for proper care.",
                     A: "Incorrect. While respecting confidence is important, the physician needs medication adherence information to provide appropriate care.",
                     C: "Incorrect. Supporting medication non-adherence violates beneficence and could harm the patient.",
-                    D: "Correct! This approach respects autonomy while fulfilling your ethical obligation to beneficence by ensuring the physician has necessary information for proper care."
+                    D: "Incorrect. Judgmental responses violate respect for autonomy and harm therapeutic relationships."
                 },
                 2: {
                     A: "Correct! Justice requires fair distribution of resources based on medical need, not ability to pay. This demonstrates ethical healthcare practice.",
@@ -1323,9 +1323,12 @@
 
         function submitQuiz() {
             let correct = 0;
+            document.querySelectorAll('.quiz-option').forEach(function (o) { o.classList.remove('correct', 'incorrect'); });
+            const missed = [];
 
             Object.keys(quizAnswers).forEach(question => {
                 const selected = document.querySelector(`input[name="${question}"]:checked`);
+                if (!selected || selected.value !== quizAnswers[question]) { missed.push(question.slice(1)); }
                 if (selected && selected.value === quizAnswers[question]) {
                     correct++;
                     selected.closest('.quiz-option').classList.add('correct');
@@ -1355,10 +1358,21 @@
             if (correct >= 4) {
                 document.getElementById('submit-quiz').disabled = true;
             } else {
-                document.querySelectorAll('.quiz-option').forEach(function (o) { o.classList.remove('correct', 'incorrect'); });
                 document.querySelectorAll('.quiz-option input').forEach(function (i) { i.disabled = false; });
                 document.getElementById('submit-quiz').textContent = 'Try Again';
             }
+
+            let note = document.getElementById('quiz-feedback');
+            if (!note) {
+                note = document.createElement('div');
+                note.id = 'quiz-feedback';
+                note.setAttribute('role', 'status');
+                document.getElementById('submit-quiz').insertAdjacentElement('afterend', note);
+            }
+            note.className = 'feedback-message show ' + (correct >= 4 ? 'correct' : 'incorrect');
+            note.textContent = `You got ${correct} of 5 right.`
+                + (missed.length ? ` Look again at question${missed.length > 1 ? 's' : ''} ${missed.join(', ')}.` : '')
+                + (correct >= 4 ? '' : ' You need 4 of 5 to finish. Change your answers and press Try Again.');
         }
 
         function updateActivityCount() {

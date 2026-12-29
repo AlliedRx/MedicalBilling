@@ -1012,7 +1012,7 @@
                             </label>
                             <label class="quiz-option">
                                 <input type="radio" name="q1" value="B">
-                                <span class="quiz-option-text">B)  Any individually identifiable health information, including patient names, medical record numbers, and diagnoses</span>
+                                <span class="quiz-option-text">B) Any individually identifiable health information, including patient names, medical record numbers, and diagnoses</span>
                             </label>
                             <label class="quiz-option">
                                 <input type="radio" name="q1" value="C">
@@ -1034,7 +1034,7 @@
                             </label>
                             <label class="quiz-option">
                                 <input type="radio" name="q2" value="B">
-                                <span class="quiz-option-text">D)  Patients must authorize every access to their records</span>
+                                <span class="quiz-option-text">B) Patients must authorize every access to their records</span>
                             </label>
                             <label class="quiz-option">
                                 <input type="radio" name="q2" value="C">
@@ -1042,7 +1042,7 @@
                             </label>
                             <label class="quiz-option">
                                 <input type="radio" name="q2" value="D">
-                                <span class="quiz-option-text">B)  Physicians must keep only minimal notes on patients</span>
+                                <span class="quiz-option-text">D) Physicians must keep only minimal notes on patients</span>
                             </label>
                         </div>
                     </div>
@@ -1056,11 +1056,11 @@
                             </label>
                             <label class="quiz-option">
                                 <input type="radio" name="q3" value="B">
-                                <span class="quiz-option-text">C)  Any healthcare provider treating the patient</span>
+                                <span class="quiz-option-text">B) Any healthcare provider treating the patient</span>
                             </label>
                             <label class="quiz-option">
                                 <input type="radio" name="q3" value="C">
-                                <span class="quiz-option-text">B)  An external vendor or service provider who handles PHI on behalf of a covered entity</span>
+                                <span class="quiz-option-text">C) An external vendor or service provider who handles PHI on behalf of a covered entity</span>
                             </label>
                             <label class="quiz-option">
                                 <input type="radio" name="q3" value="D">
@@ -1074,11 +1074,11 @@
                         <div class="quiz-options">
                             <label class="quiz-option">
                                 <input type="radio" name="q4" value="A">
-                                <span class="quiz-option-text">B)  To receive a copy and understand how their PHI may be used and disclosed</span>
+                                <span class="quiz-option-text">A) To receive a copy and understand how their PHI may be used and disclosed</span>
                             </label>
                             <label class="quiz-option">
                                 <input type="radio" name="q4" value="B">
-                                <span class="quiz-option-text">A)  To refuse to receive one</span>
+                                <span class="quiz-option-text">B) To refuse to receive one</span>
                             </label>
                             <label class="quiz-option">
                                 <input type="radio" name="q4" value="C">
@@ -1100,7 +1100,7 @@
                             </label>
                             <label class="quiz-option">
                                 <input type="radio" name="q5" value="B">
-                                <span class="quiz-option-text">B)  Without unreasonable delay and without more than 60 calendar days after discovery of the breach</span>
+                                <span class="quiz-option-text">B) Without unreasonable delay and without more than 60 calendar days after discovery of the breach</span>
                             </label>
                             <label class="quiz-option">
                                 <input type="radio" name="q5" value="C">
@@ -1125,7 +1125,7 @@
     </main>
 
     <script>
-        const quizAnswers = { q1: 'B', q2: 'D', q3: 'C', q4: 'A', q5: 'B' };
+        const quizAnswers = { q1: 'B', q2: 'A', q3: 'C', q4: 'A', q5: 'B' };
         let activitiesCompleted = 0, totalAccuracy = 0, startTime = Date.now(), draggedCard = null;
         setInterval(() => {
             const elapsed = Math.floor((Date.now() - startTime) / 1000);
@@ -1178,7 +1178,7 @@
             } else {
                 setTimeout(function () {
                     document.querySelectorAll('.duty-card.placed.incorrect').forEach(function (clone) {
-                        var orig = document.querySelector('.duty-card:not(.placed)[data-correct="' + clone.dataset.original + '"]');
+                        var orig = Array.from(document.querySelectorAll('.duty-card:not(.placed)')).find(function (c) { return c.textContent === clone.textContent; });
                         if (orig) { orig.style.opacity = '1'; orig.draggable = true; }
                         clone.remove();
                     });
@@ -1193,8 +1193,8 @@
             const isCorrect = selectedAnswer === correctAnswer;
             const messages = {
                 1: { B: "Correct! HIPAA requires notification of misdirected PHI and documentation of the incident.", A: "Incorrect. You must follow breach protocol and notify your Privacy Officer.", C: "Incorrect. You cannot place another patient's data in your records.", D: "Incorrect. Verbal transmission violates security safeguards." },
-                2: { B: "Correct! Unauthorized access must be reported immediately to your Privacy Officer and management.", A: "Incorrect. You have a duty to report unauthorized access.", C: "Incorrect. This should be reported to management, not handled personally.", D: "Incorrect. Personal relationships do not justify unauthorized record access." },
-                3: { B: "Correct! Potential breaches require immediate reporting, risk assessment, and patient notification per HIPAA timelines.", A: "Incorrect. You must act immediately on potential breaches.", C: "Incorrect. Patient notification is required regardless of whether the device is recovered.", D: "Incorrect. Device wiping does not satisfy HIPAA breach notification requirements." }
+                2: { B: "Incorrect. You have a duty to report unauthorized access.", A: "Correct! Unauthorized access must be reported immediately to your Privacy Officer and management.", C: "Incorrect. This should be reported to management, not handled personally.", D: "Incorrect. Personal relationships do not justify unauthorized record access." },
+                3: { B: "Incorrect. Patient notification is required regardless of whether the device is recovered.", A: "Incorrect. You must act immediately on potential breaches.", C: "Correct! Potential breaches require immediate reporting, risk assessment, and patient notification per HIPAA timelines.", D: "Incorrect. Device wiping does not satisfy HIPAA breach notification requirements." }
             };
             feedback.textContent = messages[scenarioNum][selectedAnswer];
             feedback.classList.add('show', isCorrect ? 'correct' : 'incorrect');
@@ -1212,8 +1212,11 @@
         }
         function submitQuiz() {
             let correct = 0;
+            document.querySelectorAll('.quiz-option').forEach(function (o) { o.classList.remove('correct', 'incorrect'); });
+            const missed = [];
             Object.keys(quizAnswers).forEach(question => {
                 const selected = document.querySelector(`input[name="${question}"]:checked`);
+                if (!selected || selected.value !== quizAnswers[question]) { missed.push(question.slice(1)); }
                 if (selected && selected.value === quizAnswers[question]) { correct++; selected.closest('.quiz-option').classList.add('correct'); } else if (selected) { selected.closest('.quiz-option').classList.add('incorrect'); }
                 if (selected) { selected.disabled = true; }
             });
@@ -1230,10 +1233,21 @@
             if (correct >= 4) {
                 document.getElementById('submit-quiz').disabled = true;
             } else {
-                document.querySelectorAll('.quiz-option').forEach(function (o) { o.classList.remove('correct', 'incorrect'); });
                 document.querySelectorAll('.quiz-option input').forEach(function (i) { i.disabled = false; });
                 document.getElementById('submit-quiz').textContent = 'Try Again';
             }
+
+            let note = document.getElementById('quiz-feedback');
+            if (!note) {
+                note = document.createElement('div');
+                note.id = 'quiz-feedback';
+                note.setAttribute('role', 'status');
+                document.getElementById('submit-quiz').insertAdjacentElement('afterend', note);
+            }
+            note.className = 'feedback-message show ' + (correct >= 4 ? 'correct' : 'incorrect');
+            note.textContent = `You got ${correct} of 5 right.`
+                + (missed.length ? ` Look again at question${missed.length > 1 ? 's' : ''} ${missed.join(', ')}.` : '')
+                + (correct >= 4 ? '' : ' You need 4 of 5 to finish. Change your answers and press Try Again.');
         }
         function updateActivityCount() { document.getElementById('activities-completed').textContent = activitiesCompleted; }
         function updateProgressTracker(step) {

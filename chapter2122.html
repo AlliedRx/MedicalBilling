@@ -924,7 +924,7 @@
                             <div class="option-text">Place the patient in recovery position and monitor breathing until EMS arrives.</div>
                         </label>
                     </div>
-                    <button class="btn" onclick="submitScenario(3, 'A')">Submit Response</button>
+                    <button class="btn" onclick="submitScenario(3, 'B')">Submit Response</button>
                     <div class="feedback-message" id="feedback-3"></div>
                 </div>
 
@@ -954,11 +954,11 @@
                             </label>
                             <label class="quiz-option">
                                 <input type="radio" name="q1" value="B">
-                                <span class="quiz-option-text">B)  30 compressions to 2 ventilations</span>
+                                <span class="quiz-option-text">B) 30 compressions to 2 ventilations</span>
                             </label>
                             <label class="quiz-option">
                                 <input type="radio" name="q1" value="C">
-                                <span class="quiz-option-text">C) Continuous chest compressions without ventilation (or 30:2)</span>
+                                <span class="quiz-option-text">C) Continuous chest compressions without ventilation</span>
                             </label>
                             <label class="quiz-option">
                                 <input type="radio" name="q1" value="D">
@@ -976,11 +976,11 @@
                             </label>
                             <label class="quiz-option">
                                 <input type="radio" name="q2" value="B">
-                                <span class="quiz-option-text">C)  Only when the patient is alert</span>
+                                <span class="quiz-option-text">B) Only when the patient is alert</span>
                             </label>
                             <label class="quiz-option">
                                 <input type="radio" name="q2" value="C">
-                                <span class="quiz-option-text">B)  During active seizure activity, as this can cause jaw fracture and obstruct airway</span>
+                                <span class="quiz-option-text">C) During active seizure activity, as this can cause jaw fracture and obstruct airway</span>
                             </label>
                             <label class="quiz-option">
                                 <input type="radio" name="q2" value="D">
@@ -1042,7 +1042,7 @@
                             </label>
                             <label class="quiz-option">
                                 <input type="radio" name="q5" value="B">
-                                <span class="quiz-option-text">B)  Immediately move the patient to a stretcher</span>
+                                <span class="quiz-option-text">B) Immediately move the patient to a stretcher</span>
                             </label>
                             <label class="quiz-option">
                                 <input type="radio" name="q5" value="C">
@@ -1136,7 +1136,7 @@
             } else {
                 setTimeout(function () {
                     document.querySelectorAll('.duty-card.placed.incorrect').forEach(function (clone) {
-                        var orig = document.querySelector('.duty-card:not(.placed)[data-correct="' + clone.dataset.original + '"]');
+                        var orig = Array.from(document.querySelectorAll('.duty-card:not(.placed)')).find(function (c) { return c.textContent === clone.textContent; });
                         if (orig) { orig.style.opacity = '1'; orig.draggable = true; }
                         clone.remove();
                     });
@@ -1152,8 +1152,8 @@
             const isCorrect = selectedAnswer === correctAnswer;
             const messages = {
                 1: { B: "Correct! Anaphylaxis is life-threatening and requires immediate IM epinephrine.", A: "Incorrect. Oral antihistamines are too slow. IM epinephrine is first-line.", C: "Incorrect. Water and rest won't address anaphylaxis.", D: "Incorrect. Epinephrine takes priority over 911." },
-                2: { B: "Correct! Clear hazards, protect airway, position on side, time seizure, alert physician.", A: "Incorrect. Restraining can cause fractures and airway obstruction.", C: "Incorrect. Your presence is needed to protect the patient.", D: "Incorrect. Airway safety comes first." },
-                3: { A: "Correct! Begin CPR and get AED immediately—every second counts in cardiac arrest.", B: "Incorrect. Bystander CPR and early AED use are critical to survival.", C: "Incorrect. An unresponsive, pulseless patient needs CPR.", D: "Incorrect. Recovery position is for conscious or breathing patients." }
+                2: { B: "Incorrect. Your presence is needed to protect the patient.", A: "Incorrect. Restraining can cause fractures and airway obstruction.", C: "Correct! Clear hazards, protect airway, position on side, time seizure, alert physician.", D: "Incorrect. Airway safety comes first." },
+                3: { A: "Incorrect. Bystander CPR and early AED use are critical to survival.", B: "Correct! Begin CPR and get AED immediately—every second counts in cardiac arrest.", C: "Incorrect. An unresponsive, pulseless patient needs CPR.", D: "Incorrect. Recovery position is for conscious or breathing patients." }
             };
             feedback.textContent = messages[scenarioNum][selectedAnswer];
             feedback.classList.add('show', isCorrect ? 'correct' : 'incorrect');
@@ -1174,8 +1174,11 @@
 
         function submitQuiz() {
             let correct = 0;
+            document.querySelectorAll('.quiz-option').forEach(function (o) { o.classList.remove('correct', 'incorrect'); });
+            const missed = [];
             Object.keys(quizAnswers).forEach(question => {
                 const selected = document.querySelector(`input[name="${question}"]:checked`);
+                if (!selected || selected.value !== quizAnswers[question]) { missed.push(question.slice(1)); }
                 if (selected && selected.value === quizAnswers[question]) { correct++; selected.closest('.quiz-option').classList.add('correct'); }
                 else if (selected) { selected.closest('.quiz-option').classList.add('incorrect'); }
                 if (selected) { selected.disabled = true; }
@@ -1195,10 +1198,21 @@
             if (correct >= 4) {
                 document.getElementById('submit-quiz').disabled = true;
             } else {
-                document.querySelectorAll('.quiz-option').forEach(function (o) { o.classList.remove('correct', 'incorrect'); });
                 document.querySelectorAll('.quiz-option input').forEach(function (i) { i.disabled = false; });
                 document.getElementById('submit-quiz').textContent = 'Try Again';
             }
+
+            let note = document.getElementById('quiz-feedback');
+            if (!note) {
+                note = document.createElement('div');
+                note.id = 'quiz-feedback';
+                note.setAttribute('role', 'status');
+                document.getElementById('submit-quiz').insertAdjacentElement('afterend', note);
+            }
+            note.className = 'feedback-message show ' + (correct >= 4 ? 'correct' : 'incorrect');
+            note.textContent = `You got ${correct} of 5 right.`
+                + (missed.length ? ` Look again at question${missed.length > 1 ? 's' : ''} ${missed.join(', ')}.` : '')
+                + (correct >= 4 ? '' : ' You need 4 of 5 to finish. Change your answers and press Try Again.');
         }
 
         function updateActivityCount() { document.getElementById('activities-completed').textContent = activitiesCompleted; }

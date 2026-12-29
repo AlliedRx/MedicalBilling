@@ -229,7 +229,7 @@
                         <label class="option-label" data-scenario="1" data-answer="C"><input type="radio" name="scenario1" class="option-radio" value="C"><div class="option-text">Do it once but refuse next time to find a compromise.</div></label>
                         <label class="option-label" data-scenario="1" data-answer="D"><input type="radio" name="scenario1" class="option-radio" value="D"><div class="option-text">Bill the higher code but document it in your notes secretly.</div></label>
                     </div>
-                    <button class="btn" onclick="submitScenario(1, 'A')">Submit Response</button>
+                    <button class="btn" onclick="submitScenario(1, 'B')">Submit Response</button>
                     <div class="feedback-message" id="feedback-1"></div>
                 </div>
 
@@ -242,7 +242,7 @@
                         <label class="option-label" data-scenario="2" data-answer="C"><input type="radio" name="scenario2" class="option-radio" value="C"><div class="option-text">Accept but report to a friend who works at a competitor.</div></label>
                         <label class="option-label" data-scenario="2" data-answer="D"><input type="radio" name="scenario2" class="option-radio" value="D"><div class="option-text">Ignore it; enforcement is very rare in healthcare.</div></label>
                     </div>
-                    <button class="btn" onclick="submitScenario(2, 'D')">Submit Response</button>
+                    <button class="btn" onclick="submitScenario(2, 'B')">Submit Response</button>
                     <div class="feedback-message" id="feedback-2"></div>
                 </div>
 
@@ -255,7 +255,7 @@
                         <label class="option-label" data-scenario="3" data-answer="C"><input type="radio" name="scenario3" class="option-radio" value="C"><div class="option-text">Tell your coworker they should fix it themselves.</div></label>
                         <label class="option-label" data-scenario="3" data-answer="D"><input type="radio" name="scenario3" class="option-radio" value="D"><div class="option-text">Wait to see if insurance questions the charges first.</div></label>
                     </div>
-                    <button class="btn" onclick="submitScenario(3, 'C')">Submit Response</button>
+                    <button class="btn" onclick="submitScenario(3, 'B')">Submit Response</button>
                     <div class="feedback-message" id="feedback-3"></div>
                 </div>
 
@@ -369,7 +369,7 @@
             } else {
                 setTimeout(function () {
                     document.querySelectorAll('.duty-card.placed.incorrect').forEach(function (clone) {
-                        var orig = document.querySelector('.duty-card:not(.placed)[data-correct="' + clone.dataset.original + '"]');
+                        var orig = Array.from(document.querySelectorAll('.duty-card:not(.placed)')).find(function (c) { return c.textContent === clone.textContent; });
                         if (orig) { orig.style.opacity = '1'; orig.draggable = true; }
                         clone.remove();
                     });
@@ -403,8 +403,11 @@
         }
         function submitQuiz() {
             let correct = 0;
+            document.querySelectorAll('.quiz-option').forEach(function (o) { o.classList.remove('correct', 'incorrect'); });
+            const missed = [];
             Object.keys(quizAnswers).forEach(question => {
                 const selected = document.querySelector(`input[name="${question}"]:checked`);
+                if (!selected || selected.value !== quizAnswers[question]) { missed.push(question.slice(1)); }
                 if (selected && selected.value === quizAnswers[question]) { correct++; selected.closest('.quiz-option').classList.add('correct'); } else if (selected) { selected.closest('.quiz-option').classList.add('incorrect'); }
                 if (selected) { selected.disabled = true; }
             });
@@ -421,10 +424,21 @@
             if (correct >= 4) {
                 document.getElementById('submit-quiz').disabled = true;
             } else {
-                document.querySelectorAll('.quiz-option').forEach(function (o) { o.classList.remove('correct', 'incorrect'); });
                 document.querySelectorAll('.quiz-option input').forEach(function (i) { i.disabled = false; });
                 document.getElementById('submit-quiz').textContent = 'Try Again';
             }
+
+            let note = document.getElementById('quiz-feedback');
+            if (!note) {
+                note = document.createElement('div');
+                note.id = 'quiz-feedback';
+                note.setAttribute('role', 'status');
+                document.getElementById('submit-quiz').insertAdjacentElement('afterend', note);
+            }
+            note.className = 'feedback-message show ' + (correct >= 4 ? 'correct' : 'incorrect');
+            note.textContent = `You got ${correct} of 5 right.`
+                + (missed.length ? ` Look again at question${missed.length > 1 ? 's' : ''} ${missed.join(', ')}.` : '')
+                + (correct >= 4 ? '' : ' You need 4 of 5 to finish. Change your answers and press Try Again.');
         }
         function updateActivityCount() { document.getElementById('activities-completed').textContent = activitiesCompleted; }
         function updateProgressTracker(step) {

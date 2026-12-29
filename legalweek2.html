@@ -1006,7 +1006,7 @@
                             <div class="option-text">Search online drug databases and tell the patient what you find.</div>
                         </label>
                     </div>
-                    <button class="btn" onclick="submitScenario(3, 'A')">Submit Response</button>
+                    <button class="btn" onclick="submitScenario(3, 'C')">Submit Response</button>
                     <div class="feedback-message" id="feedback-3"></div>
                 </div>
 
@@ -1056,7 +1056,7 @@
                         <div class="quiz-options">
                             <label class="quiz-option">
                                 <input type="radio" name="q2" value="A">
-                                <span class="quiz-option-text">D) Any time a patient is dissatisfied with care</span>
+                                <span class="quiz-option-text">A) Any time a patient is dissatisfied with care</span>
                             </label>
                             <label class="quiz-option">
                                 <input type="radio" name="q2" value="B">
@@ -1068,7 +1068,7 @@
                             </label>
                             <label class="quiz-option">
                                 <input type="radio" name="q2" value="D">
-                                <span class="quiz-option-text">A) A professional healthcare provider breaches duty of care and causes patient harm</span>
+                                <span class="quiz-option-text">D) A professional healthcare provider breaches duty of care and causes patient harm</span>
                             </label>
                         </div>
                     </div>
@@ -1100,7 +1100,7 @@
                         <div class="quiz-options">
                             <label class="quiz-option">
                                 <input type="radio" name="q4" value="A">
-                                <span class="quiz-option-text">C) Right to refuse insurance coverage</span>
+                                <span class="quiz-option-text">A) Right to refuse insurance coverage</span>
                             </label>
                             <label class="quiz-option">
                                 <input type="radio" name="q4" value="B">
@@ -1108,7 +1108,7 @@
                             </label>
                             <label class="quiz-option">
                                 <input type="radio" name="q4" value="C">
-                                <span class="quiz-option-text">A) Right to refuse treatment after understanding risks and benefits</span>
+                                <span class="quiz-option-text">C) Right to refuse treatment after understanding risks and benefits</span>
                             </label>
                             <label class="quiz-option">
                                 <input type="radio" name="q4" value="D">
@@ -1153,7 +1153,7 @@
     <script>
         // Quiz answer key
         const quizAnswers = {
-            q1: 'B', 
+            q1: 'A', 
             q2: 'D', 
             q3: 'A', 
             q4: 'C', 
@@ -1257,7 +1257,7 @@
             } else {
                 setTimeout(function () {
                     document.querySelectorAll('.duty-card.placed.incorrect').forEach(function (clone) {
-                        var orig = document.querySelector('.duty-card:not(.placed)[data-correct="' + clone.dataset.original + '"]');
+                        var orig = Array.from(document.querySelectorAll('.duty-card:not(.placed)')).find(function (c) { return c.textContent === clone.textContent; });
                         if (orig) { orig.style.opacity = '1'; orig.draggable = true; }
                         clone.remove();
                     });
@@ -1281,14 +1281,14 @@
                     D: "Incorrect. The procedure should not be delayed; the physician should discuss and obtain consent."
                 },
                 2: {
-                    A: "Incorrect. You should use official channels, not inform the patient directly about coworker violations.",
+                    A: "Correct! HIPAA violations must be reported through proper channels to protect patient privacy and ensure compliance.",
                     B: "Incorrect. You have an obligation to report HIPAA breaches.",
                     C: "Incorrect. Casual conversations do not address serious privacy violations.",
-                    D: "Correct! HIPAA violations must be reported through proper channels to protect patient privacy and ensure compliance."
+                    D: "Incorrect. You should use official channels, not inform the patient directly about coworker violations."
                 },
                 3: {
-                    C: "Incorrect. Offering medical opinions exceeds your professional scope and could constitute practicing medicine without a license.",
-                    A: "Correct! Medical decisions and opinions are outside a medical assistant's scope of practice. Always defer to the physician.",
+                    C: "Correct! Medical decisions and opinions are outside a medical assistant's scope of practice. Always defer to the physician.",
+                    A: "Incorrect. Offering medical opinions exceeds your professional scope and could constitute practicing medicine without a license.",
                     B: "Incorrect. All medications require professional medical judgment.",
                     D: "Incorrect. Online research does not substitute for physician expertise and exceeds scope of practice."
                 }
@@ -1323,9 +1323,12 @@
 
         function submitQuiz() {
             let correct = 0;
+            document.querySelectorAll('.quiz-option').forEach(function (o) { o.classList.remove('correct', 'incorrect'); });
+            const missed = [];
 
             Object.keys(quizAnswers).forEach(question => {
                 const selected = document.querySelector(`input[name="${question}"]:checked`);
+                if (!selected || selected.value !== quizAnswers[question]) { missed.push(question.slice(1)); }
                 if (selected && selected.value === quizAnswers[question]) {
                     correct++;
                     selected.closest('.quiz-option').classList.add('correct');
@@ -1355,10 +1358,21 @@
             if (correct >= 4) {
                 document.getElementById('submit-quiz').disabled = true;
             } else {
-                document.querySelectorAll('.quiz-option').forEach(function (o) { o.classList.remove('correct', 'incorrect'); });
                 document.querySelectorAll('.quiz-option input').forEach(function (i) { i.disabled = false; });
                 document.getElementById('submit-quiz').textContent = 'Try Again';
             }
+
+            let note = document.getElementById('quiz-feedback');
+            if (!note) {
+                note = document.createElement('div');
+                note.id = 'quiz-feedback';
+                note.setAttribute('role', 'status');
+                document.getElementById('submit-quiz').insertAdjacentElement('afterend', note);
+            }
+            note.className = 'feedback-message show ' + (correct >= 4 ? 'correct' : 'incorrect');
+            note.textContent = `You got ${correct} of 5 right.`
+                + (missed.length ? ` Look again at question${missed.length > 1 ? 's' : ''} ${missed.join(', ')}.` : '')
+                + (correct >= 4 ? '' : ' You need 4 of 5 to finish. Change your answers and press Try Again.');
         }
 
         function updateActivityCount() {
