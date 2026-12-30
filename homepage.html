@@ -285,16 +285,19 @@
           <a href="https://register.alliedrxtraining.com/register" style="text-decoration:none;flex-basis:100%;margin-bottom:4px;">
             <div style="position:relative;overflow:hidden;display:flex;align-items:center;gap:18px;background:linear-gradient(120deg,rgba(88,91,252,0.24),rgba(124,60,237,0.18) 55%,rgba(192,38,211,0.16));border:1.5px solid rgba(167,139,250,0.55);border-radius:16px;padding:15px 20px;backdrop-filter:blur(10px);box-shadow:0 12px 40px rgba(88,91,252,0.28);max-width:520px;">
               <div style="flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(135deg,#a78bfa,#f0abfc,#60a5fa);border-radius:12px;padding:10px 14px;min-width:74px;">
-                <span style="font-size:26px;font-weight:900;color:#0a0820;line-height:1;letter-spacing:-.03em;">$0</span>
+                <span id="arxRegPrice" style="font-size:26px;font-weight:900;color:#0a0820;line-height:1;letter-spacing:-.03em;">$0</span>
                 <span style="font-size:9px;font-weight:800;color:#0a0820;letter-spacing:.08em;text-transform:uppercase;margin-top:3px;">Reg. Fee</span>
               </div>
               <div style="flex:1;min-width:0;">
                 <div style="display:inline-flex;align-items:center;gap:7px;margin-bottom:5px;">
                   <span style="width:7px;height:7px;border-radius:50%;background:#f0abfc;display:inline-block;box-shadow:0 0 10px 2px rgba(240,171,252,0.8);"></span>
-                  <span style="font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#f0abfc;">End-of-Year Special</span>
+                  <span id="arxRegKicker" style="font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#f0abfc;">End-of-Year Special</span>
                 </div>
-                <div style="font-size:16px;font-weight:800;color:#fff;line-height:1.3;">Free registration through Dec&nbsp;31</div>
-                <div style="font-size:12.5px;font-weight:600;color:rgba(255,255,255,0.8);margin-top:2px;">Start a payment plan with as little as $99&nbsp;down&nbsp;→</div>
+                <div id="arxRegTitle" style="font-size:16px;font-weight:800;color:#fff;line-height:1.3;">Free registration through Dec&nbsp;31</div>
+                <div id="arxRegSub" style="font-size:12.5px;font-weight:600;color:rgba(255,255,255,0.8);margin-top:2px;">Start a payment plan with as little as $99&nbsp;down&nbsp;→</div>
+<script>/* Free registration ends Thu, Dec 31, 2026 (Eastern). From Jan 1, 2027 this card shows the regular fee by itself. */
+(function(){if(Date.now()<Date.parse("2027-01-01T00:00:00-05:00"))return;function t(i,v){var e=document.getElementById(i);if(e)e.textContent=v;}
+t("arxRegPrice","$49");t("arxRegKicker","Now Enrolling");t("arxRegTitle","Register online in about 10 minutes");t("arxRegSub","$49 registration fee, $99 for Pharmacy Tech \u2192");})();</script>
               </div>
             </div>
           </a>
